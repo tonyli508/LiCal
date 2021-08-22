@@ -6,6 +6,20 @@
 //
 
 import Foundation
+import ArgumentParser
 
-print("Hello, World!")
+let eventService = EventsService()
+
+eventService.requestCalendarPermission()
+
+struct LiCal: ParsableCommand {
+    static var configuration = CommandConfiguration(
+        abstract: "Access Calendar events and adding event",
+        version: "1.1",
+        subcommands: [Retrieve.self, Slot.self, Add.self, Create.self],
+        defaultSubcommand: Retrieve.self
+    )
+}
+
+LiCal.main()
 

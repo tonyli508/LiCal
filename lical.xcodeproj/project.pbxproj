@@ -3,11 +3,22 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 52;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		1087244E26C95139002FDC58 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1087244D26C95139002FDC58 /* main.swift */; };
+		1087245626C951A6002FDC58 /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = 1087245526C951A6002FDC58 /* ArgumentParser */; };
+		1087245926C951DB002FDC58 /* Add.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1087245826C951DB002FDC58 /* Add.swift */; };
+		10D1BC0126D2617300F42A7D /* EventsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0026D2617300F42A7D /* EventsService.swift */; };
+		10D1BC0726D2622100F42A7D /* Create.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0326D2622100F42A7D /* Create.swift */; };
+		10D1BC0826D2622100F42A7D /* Slot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0426D2622100F42A7D /* Slot.swift */; };
+		10D1BC0926D2622100F42A7D /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0526D2622100F42A7D /* Utils.swift */; };
+		10D1BC0A26D2622100F42A7D /* Retrieve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0626D2622100F42A7D /* Retrieve.swift */; };
+		10D1BC0C26D2622900F42A7D /* CalEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0B26D2622900F42A7D /* CalEvent.swift */; };
+		10D1BC1226D2691A00F42A7D /* DateConvertable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0F26D2691A00F42A7D /* DateConvertable.swift */; };
+		10D1BC1326D2691A00F42A7D /* DateConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC1026D2691A00F42A7D /* DateConverter.swift */; };
+		10D1BC1426D2691A00F42A7D /* RelativeDateConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC1126D2691A00F42A7D /* RelativeDateConverter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -25,6 +36,17 @@
 /* Begin PBXFileReference section */
 		1087244A26C95139002FDC58 /* lical */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = lical; sourceTree = BUILT_PRODUCTS_DIR; };
 		1087244D26C95139002FDC58 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		1087245826C951DB002FDC58 /* Add.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Add.swift; sourceTree = "<group>"; };
+		10D1BC0026D2617300F42A7D /* EventsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventsService.swift; sourceTree = "<group>"; };
+		10D1BC0226D2620B00F42A7D /* lical.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = lical.entitlements; sourceTree = "<group>"; };
+		10D1BC0326D2622100F42A7D /* Create.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Create.swift; sourceTree = "<group>"; };
+		10D1BC0426D2622100F42A7D /* Slot.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Slot.swift; sourceTree = "<group>"; };
+		10D1BC0526D2622100F42A7D /* Utils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
+		10D1BC0626D2622100F42A7D /* Retrieve.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Retrieve.swift; sourceTree = "<group>"; };
+		10D1BC0B26D2622900F42A7D /* CalEvent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CalEvent.swift; sourceTree = "<group>"; };
+		10D1BC0F26D2691A00F42A7D /* DateConvertable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DateConvertable.swift; sourceTree = "<group>"; };
+		10D1BC1026D2691A00F42A7D /* DateConverter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DateConverter.swift; sourceTree = "<group>"; };
+		10D1BC1126D2691A00F42A7D /* RelativeDateConverter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RelativeDateConverter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -32,6 +54,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1087245626C951A6002FDC58 /* ArgumentParser in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -57,9 +80,52 @@
 		1087244C26C95139002FDC58 /* lical */ = {
 			isa = PBXGroup;
 			children = (
+				10D1BC0D26D262C400F42A7D /* Utils */,
+				10D1BC0226D2620B00F42A7D /* lical.entitlements */,
+				10D1BBFF26D2615000F42A7D /* Calendar */,
+				1087245726C951CA002FDC58 /* Commands */,
 				1087244D26C95139002FDC58 /* main.swift */,
 			);
 			path = lical;
+			sourceTree = "<group>";
+		};
+		1087245726C951CA002FDC58 /* Commands */ = {
+			isa = PBXGroup;
+			children = (
+				10D1BC0326D2622100F42A7D /* Create.swift */,
+				10D1BC0626D2622100F42A7D /* Retrieve.swift */,
+				10D1BC0426D2622100F42A7D /* Slot.swift */,
+				1087245826C951DB002FDC58 /* Add.swift */,
+			);
+			path = Commands;
+			sourceTree = "<group>";
+		};
+		10D1BBFF26D2615000F42A7D /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				10D1BC0B26D2622900F42A7D /* CalEvent.swift */,
+				10D1BC0026D2617300F42A7D /* EventsService.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
+		10D1BC0D26D262C400F42A7D /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				10D1BC0E26D268FC00F42A7D /* Date */,
+				10D1BC0526D2622100F42A7D /* Utils.swift */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+		10D1BC0E26D268FC00F42A7D /* Date */ = {
+			isa = PBXGroup;
+			children = (
+				10D1BC0F26D2691A00F42A7D /* DateConvertable.swift */,
+				10D1BC1026D2691A00F42A7D /* DateConverter.swift */,
+				10D1BC1126D2691A00F42A7D /* RelativeDateConverter.swift */,
+			);
+			path = Date;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -78,6 +144,9 @@
 			dependencies = (
 			);
 			name = lical;
+			packageProductDependencies = (
+				1087245526C951A6002FDC58 /* ArgumentParser */,
+			);
 			productName = lical;
 			productReference = 1087244A26C95139002FDC58 /* lical */;
 			productType = "com.apple.product-type.tool";
@@ -105,6 +174,9 @@
 				Base,
 			);
 			mainGroup = 1087244126C95138002FDC58;
+			packageReferences = (
+				1087245426C951A6002FDC58 /* XCRemoteSwiftPackageReference "swift-argument-parser" */,
+			);
 			productRefGroup = 1087244B26C95139002FDC58 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -119,7 +191,17 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				10D1BC1426D2691A00F42A7D /* RelativeDateConverter.swift in Sources */,
 				1087244E26C95139002FDC58 /* main.swift in Sources */,
+				10D1BC0126D2617300F42A7D /* EventsService.swift in Sources */,
+				1087245926C951DB002FDC58 /* Add.swift in Sources */,
+				10D1BC1226D2691A00F42A7D /* DateConvertable.swift in Sources */,
+				10D1BC1326D2691A00F42A7D /* DateConverter.swift in Sources */,
+				10D1BC0C26D2622900F42A7D /* CalEvent.swift in Sources */,
+				10D1BC0826D2622100F42A7D /* Slot.swift in Sources */,
+				10D1BC0A26D2622100F42A7D /* Retrieve.swift in Sources */,
+				10D1BC0726D2622100F42A7D /* Create.swift in Sources */,
+				10D1BC0926D2622100F42A7D /* Utils.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -244,6 +326,7 @@
 		1087245226C95139002FDC58 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = lical/lical.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = UL386KE9LP;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -255,6 +338,7 @@
 		1087245326C95139002FDC58 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = lical/lical.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = UL386KE9LP;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -285,6 +369,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1087245426C951A6002FDC58 /* XCRemoteSwiftPackageReference "swift-argument-parser" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-argument-parser.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.4.4;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1087245526C951A6002FDC58 /* ArgumentParser */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1087245426C951A6002FDC58 /* XCRemoteSwiftPackageReference "swift-argument-parser" */;
+			productName = ArgumentParser;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 1087244226C95138002FDC58 /* Project object */;
 }

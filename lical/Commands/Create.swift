@@ -1,0 +1,39 @@
+//
+//  Create.swift
+//  lical
+//
+//  Created by Li Jiantang on 15/08/2021.
+//  Copyright © 2021 Li Jiantang. All rights reserved.
+//
+
+import Foundation
+import ArgumentParser
+
+
+struct Create: ParsableCommand {
+    static var configuration = CommandConfiguration(abstract: "Add new card with due date and cal event")
+    
+    @Option(name: .shortAndLong, help: "possible start date for the event slot")
+    var startDate: Date = Date()
+    
+    @Option(name: .shortAndLong, help: "title of the card")
+    var title: String = ""
+    
+    func run() throws {
+        let timestamp = Int64(startDate.timeIntervalSince1970 * 1000)
+        var cardId = ""
+        syncRequest(path: "createcard?name=\(encodeUrlQuery(title))&startDate=\(timestamp)") { data in
+            if let responseString = String(data: data, encoding: .utf8) {
+                print("creatation result: \(responseString)")
+                cardId = responseString
+            }
+        }
+        if (!cardId.isEmpty) {
+            syncRequest(path: "findslot?startDate=\(timestamp)&card=\(cardId)") { data in
+                if let responseString = String(data: data, encoding: .utf8) {
+                    print("time slot: \(responseString)")
+                }
+            }
+        }
+    }
+}
