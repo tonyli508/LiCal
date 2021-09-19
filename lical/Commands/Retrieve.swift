@@ -26,7 +26,7 @@ struct Retrieve: ParsableCommand {
             return CalEvent(id: event.eventIdentifier, title: event.title, startDate: event.startDate, endDate: event.endDate)
         }
         
-        if (source) {
+        if (!source) {
             for event in codableEvents {
                 print("start: \(event.startDate), end: \(event.endDate), title: \(event.title)")
             }
