@@ -8,7 +8,9 @@
 import Foundation
 
 
-class TimeSlotFinder {
+public class TimeSlotFinder {
+    
+    public init() {}
     
     public func find(bookedList: [BookedTime], startDate: Date) -> Date {
         var searchBeginTime = startDate

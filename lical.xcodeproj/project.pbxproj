@@ -7,27 +7,43 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		104AE9AA26FE524900A2E383 /* RestTimeGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104AE9A926FE524900A2E383 /* RestTimeGenerator.swift */; };
-		104AE9AC26FE529700A2E383 /* BookedTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104AE9AB26FE529700A2E383 /* BookedTime.swift */; };
-		104AE9AE26FE52E800A2E383 /* BookedRestTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104AE9AD26FE52E800A2E383 /* BookedRestTime.swift */; };
-		104AE9B026FE542800A2E383 /* TimeSlotFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104AE9AF26FE542800A2E383 /* TimeSlotFinder.swift */; };
-		1087244E26C95139002FDC58 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1087244D26C95139002FDC58 /* main.swift */; };
-		1087245626C951A6002FDC58 /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = 1087245526C951A6002FDC58 /* ArgumentParser */; };
-		1087245926C951DB002FDC58 /* Add.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1087245826C951DB002FDC58 /* Add.swift */; };
-		108D73E02700D9460012AD73 /* LicalTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 108D73DF2700D9460012AD73 /* LicalTest.swift */; };
-		10D1BC0126D2617300F42A7D /* EventsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0026D2617300F42A7D /* EventsService.swift */; };
-		10D1BC0726D2622100F42A7D /* Create.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0326D2622100F42A7D /* Create.swift */; };
-		10D1BC0826D2622100F42A7D /* Slot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0426D2622100F42A7D /* Slot.swift */; };
-		10D1BC0926D2622100F42A7D /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0526D2622100F42A7D /* Utils.swift */; };
-		10D1BC0A26D2622100F42A7D /* Retrieve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0626D2622100F42A7D /* Retrieve.swift */; };
-		10D1BC0C26D2622900F42A7D /* CalEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0B26D2622900F42A7D /* CalEvent.swift */; };
-		10D1BC1226D2691A00F42A7D /* DateConvertable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0F26D2691A00F42A7D /* DateConvertable.swift */; };
-		10D1BC1326D2691A00F42A7D /* DateConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC1026D2691A00F42A7D /* DateConverter.swift */; };
-		10D1BC1426D2691A00F42A7D /* RelativeDateConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC1126D2691A00F42A7D /* RelativeDateConverter.swift */; };
+		1057FD6C277B815A009F145B /* Create.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0326D2622100F42A7D /* Create.swift */; };
+		1057FD6D277B815A009F145B /* Retrieve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0626D2622100F42A7D /* Retrieve.swift */; };
+		1057FD6E277B815A009F145B /* Slot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0426D2622100F42A7D /* Slot.swift */; };
+		1057FD6F277B815A009F145B /* Add.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1087245826C951DB002FDC58 /* Add.swift */; };
+		1057FD79277B816B009F145B /* TimeUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1057FD42277B71A9009F145B /* TimeUtil.swift */; };
+		1057FD7A277B816D009F145B /* TimeSlotFinderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1057FD3F277B70EE009F145B /* TimeSlotFinderTests.swift */; };
+		1057FD7F277C6EC8009F145B /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1057FD7D277B81ED009F145B /* main.swift */; };
+		1057FDAE277C98B8009F145B /* licalLib.h in Headers */ = {isa = PBXBuildFile; fileRef = 1057FDAD277C98B8009F145B /* licalLib.h */; };
+		1057FDB0277C98B8009F145B /* licalLib.m in Sources */ = {isa = PBXBuildFile; fileRef = 1057FDAF277C98B8009F145B /* licalLib.m */; };
+		1057FDB4277C98C9009F145B /* BookedRestTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104AE9AD26FE52E800A2E383 /* BookedRestTime.swift */; };
+		1057FDB5277C98C9009F145B /* BookedTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104AE9AB26FE529700A2E383 /* BookedTime.swift */; };
+		1057FDB6277C98C9009F145B /* RestTimeGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104AE9A926FE524900A2E383 /* RestTimeGenerator.swift */; };
+		1057FDB7277C98C9009F145B /* TimeSlotFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104AE9AF26FE542800A2E383 /* TimeSlotFinder.swift */; };
+		1057FDB9277C98CD009F145B /* RelativeDateConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC1126D2691A00F42A7D /* RelativeDateConverter.swift */; };
+		1057FDBB277C98CD009F145B /* DateConvertable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0F26D2691A00F42A7D /* DateConvertable.swift */; };
+		1057FDBC277C98CD009F145B /* DateConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC1026D2691A00F42A7D /* DateConverter.swift */; };
+		1057FDBD277C98D7009F145B /* EventsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0026D2617300F42A7D /* EventsService.swift */; };
+		1057FDBE277C98D7009F145B /* CalEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0B26D2622900F42A7D /* CalEvent.swift */; };
+		1057FDC0277C9942009F145B /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = 1057FDBF277C9942009F145B /* ArgumentParser */; };
+		1057FDC1277C9CA7009F145B /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10D1BC0526D2622100F42A7D /* Utils.swift */; };
+		1057FDC2277CA119009F145B /* liblicalLib.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1057FDAB277C98B8009F145B /* liblicalLib.dylib */; };
+		1057FDC7277CA550009F145B /* liblicalLib.dylib in Embed Libraries */ = {isa = PBXBuildFile; fileRef = 1057FDAB277C98B8009F145B /* liblicalLib.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		1057FDCB277DED80009F145B /* liblicalLib.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1057FDAB277C98B8009F145B /* liblicalLib.dylib */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		1057FDC4277CA119009F145B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1087244226C95138002FDC58 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1057FDAA277C98B8009F145B;
+			remoteInfo = licalLib;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXCopyFilesBuildPhase section */
-		1087244826C95139002FDC58 /* CopyFiles */ = {
+		1057FD54277B80BD009F145B /* CopyFiles */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = /usr/share/man/man1/;
@@ -36,6 +52,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 1;
 		};
+		1057FDC8277CA550009F145B /* Embed Libraries */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				1057FDC7277CA550009F145B /* liblicalLib.dylib in Embed Libraries */,
+			);
+			name = "Embed Libraries";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -43,11 +70,16 @@
 		104AE9AB26FE529700A2E383 /* BookedTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookedTime.swift; sourceTree = "<group>"; };
 		104AE9AD26FE52E800A2E383 /* BookedRestTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookedRestTime.swift; sourceTree = "<group>"; };
 		104AE9AF26FE542800A2E383 /* TimeSlotFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeSlotFinder.swift; sourceTree = "<group>"; };
-		1087244A26C95139002FDC58 /* lical */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = lical; sourceTree = BUILT_PRODUCTS_DIR; };
-		1087244D26C95139002FDC58 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		1057FD3F277B70EE009F145B /* TimeSlotFinderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeSlotFinderTests.swift; sourceTree = "<group>"; };
+		1057FD42277B71A9009F145B /* TimeUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeUtil.swift; sourceTree = "<group>"; };
+		1057FD56277B80BD009F145B /* lical */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = lical; sourceTree = BUILT_PRODUCTS_DIR; };
+		1057FD61277B80DC009F145B /* licalTest.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = licalTest.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1057FD7D277B81ED009F145B /* main.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		1057FDA1277C7563009F145B /* lical */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = lical; sourceTree = "<group>"; };
+		1057FDAB277C98B8009F145B /* liblicalLib.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = liblicalLib.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		1057FDAD277C98B8009F145B /* licalLib.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = licalLib.h; sourceTree = "<group>"; };
+		1057FDAF277C98B8009F145B /* licalLib.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = licalLib.m; sourceTree = "<group>"; };
 		1087245826C951DB002FDC58 /* Add.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Add.swift; sourceTree = "<group>"; };
-		108D73DD2700D9460012AD73 /* LicalTest.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LicalTest.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		108D73DF2700D9460012AD73 /* LicalTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LicalTest.swift; sourceTree = "<group>"; };
 		108D73E12700D9460012AD73 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		10D1BC0026D2617300F42A7D /* EventsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventsService.swift; sourceTree = "<group>"; };
 		10D1BC0226D2620B00F42A7D /* lical.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = lical.entitlements; sourceTree = "<group>"; };
@@ -62,18 +94,27 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		1087244726C95139002FDC58 /* Frameworks */ = {
+		1057FD53277B80BD009F145B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1087245626C951A6002FDC58 /* ArgumentParser in Frameworks */,
+				1057FDC2277CA119009F145B /* liblicalLib.dylib in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		108D73DA2700D9460012AD73 /* Frameworks */ = {
+		1057FD5E277B80DC009F145B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1057FDCB277DED80009F145B /* liblicalLib.dylib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1057FDA9277C98B8009F145B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1057FDC0277C9942009F145B /* ArgumentParser in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -91,20 +132,56 @@
 			path = Time;
 			sourceTree = "<group>";
 		};
+		1057FD41277B7190009F145B /* utils */ = {
+			isa = PBXGroup;
+			children = (
+				1057FD42277B71A9009F145B /* TimeUtil.swift */,
+			);
+			path = utils;
+			sourceTree = "<group>";
+		};
+		1057FDA0277C7563009F145B /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				1057FDA1277C7563009F145B /* lical */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		1057FDA4277C762D009F145B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		1057FDAC277C98B8009F145B /* licalLib */ = {
+			isa = PBXGroup;
+			children = (
+				1057FDAD277C98B8009F145B /* licalLib.h */,
+				1057FDAF277C98B8009F145B /* licalLib.m */,
+			);
+			path = licalLib;
+			sourceTree = "<group>";
+		};
 		1087244126C95138002FDC58 = {
 			isa = PBXGroup;
 			children = (
+				1057FDA0277C7563009F145B /* Packages */,
 				1087244C26C95139002FDC58 /* lical */,
 				108D73DE2700D9460012AD73 /* LicalTest */,
+				1057FDAC277C98B8009F145B /* licalLib */,
 				1087244B26C95139002FDC58 /* Products */,
+				1057FDA4277C762D009F145B /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
 		1087244B26C95139002FDC58 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				1087244A26C95139002FDC58 /* lical */,
-				108D73DD2700D9460012AD73 /* LicalTest.xctest */,
+				1057FD56277B80BD009F145B /* lical */,
+				1057FD61277B80DC009F145B /* licalTest.xctest */,
+				1057FDAB277C98B8009F145B /* liblicalLib.dylib */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -117,7 +194,7 @@
 				10D1BC0226D2620B00F42A7D /* lical.entitlements */,
 				10D1BBFF26D2615000F42A7D /* Calendar */,
 				1087245726C951CA002FDC58 /* Commands */,
-				1087244D26C95139002FDC58 /* main.swift */,
+				1057FD7D277B81ED009F145B /* main.swift */,
 			);
 			path = lical;
 			sourceTree = "<group>";
@@ -136,8 +213,9 @@
 		108D73DE2700D9460012AD73 /* LicalTest */ = {
 			isa = PBXGroup;
 			children = (
-				108D73DF2700D9460012AD73 /* LicalTest.swift */,
+				1057FD41277B7190009F145B /* utils */,
 				108D73E12700D9460012AD73 /* Info.plist */,
+				1057FD3F277B70EE009F145B /* TimeSlotFinderTests.swift */,
 			);
 			path = LicalTest;
 			sourceTree = "<group>";
@@ -172,43 +250,75 @@
 		};
 /* End PBXGroup section */
 
+/* Begin PBXHeadersBuildPhase section */
+		1057FDA7277C98B8009F145B /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1057FDAE277C98B8009F145B /* licalLib.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
 /* Begin PBXNativeTarget section */
-		1087244926C95139002FDC58 /* lical */ = {
+		1057FD55277B80BD009F145B /* lical */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1087245126C95139002FDC58 /* Build configuration list for PBXNativeTarget "lical" */;
+			buildConfigurationList = 1057FD5A277B80BD009F145B /* Build configuration list for PBXNativeTarget "lical" */;
 			buildPhases = (
-				1087244626C95139002FDC58 /* Sources */,
-				1087244726C95139002FDC58 /* Frameworks */,
-				1087244826C95139002FDC58 /* CopyFiles */,
+				1057FD52277B80BD009F145B /* Sources */,
+				1057FD53277B80BD009F145B /* Frameworks */,
+				1057FD54277B80BD009F145B /* CopyFiles */,
+				1057FDC8277CA550009F145B /* Embed Libraries */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				1057FDC5277CA119009F145B /* PBXTargetDependency */,
 			);
 			name = lical;
 			packageProductDependencies = (
-				1087245526C951A6002FDC58 /* ArgumentParser */,
 			);
 			productName = lical;
-			productReference = 1087244A26C95139002FDC58 /* lical */;
+			productReference = 1057FD56277B80BD009F145B /* lical */;
 			productType = "com.apple.product-type.tool";
 		};
-		108D73DC2700D9460012AD73 /* LicalTest */ = {
+		1057FD60277B80DC009F145B /* licalTest */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 108D73E42700D9460012AD73 /* Build configuration list for PBXNativeTarget "LicalTest" */;
+			buildConfigurationList = 1057FD65277B80DC009F145B /* Build configuration list for PBXNativeTarget "licalTest" */;
 			buildPhases = (
-				108D73D92700D9460012AD73 /* Sources */,
-				108D73DA2700D9460012AD73 /* Frameworks */,
-				108D73DB2700D9460012AD73 /* Resources */,
+				1057FD5D277B80DC009F145B /* Sources */,
+				1057FD5E277B80DC009F145B /* Frameworks */,
+				1057FD5F277B80DC009F145B /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = LicalTest;
-			productName = LicalTest;
-			productReference = 108D73DD2700D9460012AD73 /* LicalTest.xctest */;
+			name = licalTest;
+			productName = licalTest;
+			productReference = 1057FD61277B80DC009F145B /* licalTest.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		1057FDAA277C98B8009F145B /* licalLib */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1057FDB1277C98B8009F145B /* Build configuration list for PBXNativeTarget "licalLib" */;
+			buildPhases = (
+				1057FDA7277C98B8009F145B /* Headers */,
+				1057FDA8277C98B8009F145B /* Sources */,
+				1057FDA9277C98B8009F145B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = licalLib;
+			packageProductDependencies = (
+				1057FDBF277C9942009F145B /* ArgumentParser */,
+			);
+			productName = licalLib;
+			productReference = 1057FDAB277C98B8009F145B /* liblicalLib.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
 		};
 /* End PBXNativeTarget section */
 
@@ -216,14 +326,17 @@
 		1087244226C95138002FDC58 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 1250;
-				LastUpgradeCheck = 1250;
+				LastSwiftUpdateCheck = 1320;
+				LastUpgradeCheck = 1320;
 				TargetAttributes = {
-					1087244926C95139002FDC58 = {
-						CreatedOnToolsVersion = 12.5.1;
+					1057FD55277B80BD009F145B = {
+						CreatedOnToolsVersion = 13.2.1;
 					};
-					108D73DC2700D9460012AD73 = {
-						CreatedOnToolsVersion = 12.5.1;
+					1057FD60277B80DC009F145B = {
+						CreatedOnToolsVersion = 13.2.1;
+					};
+					1057FDAA277C98B8009F145B = {
+						CreatedOnToolsVersion = 13.2.1;
 					};
 				};
 			};
@@ -243,14 +356,15 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				1087244926C95139002FDC58 /* lical */,
-				108D73DC2700D9460012AD73 /* LicalTest */,
+				1057FD55277B80BD009F145B /* lical */,
+				1057FD60277B80DC009F145B /* licalTest */,
+				1057FDAA277C98B8009F145B /* licalLib */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		108D73DB2700D9460012AD73 /* Resources */ = {
+		1057FD5F277B80DC009F145B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -260,39 +374,176 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		1087244626C95139002FDC58 /* Sources */ = {
+		1057FD52277B80BD009F145B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				10D1BC1426D2691A00F42A7D /* RelativeDateConverter.swift in Sources */,
-				1087244E26C95139002FDC58 /* main.swift in Sources */,
-				104AE9AA26FE524900A2E383 /* RestTimeGenerator.swift in Sources */,
-				10D1BC0126D2617300F42A7D /* EventsService.swift in Sources */,
-				1087245926C951DB002FDC58 /* Add.swift in Sources */,
-				104AE9B026FE542800A2E383 /* TimeSlotFinder.swift in Sources */,
-				10D1BC1226D2691A00F42A7D /* DateConvertable.swift in Sources */,
-				104AE9AC26FE529700A2E383 /* BookedTime.swift in Sources */,
-				10D1BC1326D2691A00F42A7D /* DateConverter.swift in Sources */,
-				10D1BC0C26D2622900F42A7D /* CalEvent.swift in Sources */,
-				10D1BC0826D2622100F42A7D /* Slot.swift in Sources */,
-				10D1BC0A26D2622100F42A7D /* Retrieve.swift in Sources */,
-				10D1BC0726D2622100F42A7D /* Create.swift in Sources */,
-				104AE9AE26FE52E800A2E383 /* BookedRestTime.swift in Sources */,
-				10D1BC0926D2622100F42A7D /* Utils.swift in Sources */,
+				1057FD6C277B815A009F145B /* Create.swift in Sources */,
+				1057FD6F277B815A009F145B /* Add.swift in Sources */,
+				1057FD7F277C6EC8009F145B /* main.swift in Sources */,
+				1057FD6E277B815A009F145B /* Slot.swift in Sources */,
+				1057FD6D277B815A009F145B /* Retrieve.swift in Sources */,
+				1057FDC1277C9CA7009F145B /* Utils.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		108D73D92700D9460012AD73 /* Sources */ = {
+		1057FD5D277B80DC009F145B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				108D73E02700D9460012AD73 /* LicalTest.swift in Sources */,
+				1057FD7A277B816D009F145B /* TimeSlotFinderTests.swift in Sources */,
+				1057FD79277B816B009F145B /* TimeUtil.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1057FDA8277C98B8009F145B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1057FDB7277C98C9009F145B /* TimeSlotFinder.swift in Sources */,
+				1057FDB5277C98C9009F145B /* BookedTime.swift in Sources */,
+				1057FDB4277C98C9009F145B /* BookedRestTime.swift in Sources */,
+				1057FDBB277C98CD009F145B /* DateConvertable.swift in Sources */,
+				1057FDBC277C98CD009F145B /* DateConverter.swift in Sources */,
+				1057FDB9277C98CD009F145B /* RelativeDateConverter.swift in Sources */,
+				1057FDBD277C98D7009F145B /* EventsService.swift in Sources */,
+				1057FDB6277C98C9009F145B /* RestTimeGenerator.swift in Sources */,
+				1057FDB0277C98B8009F145B /* licalLib.m in Sources */,
+				1057FDBE277C98D7009F145B /* CalEvent.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		1057FDC5277CA119009F145B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1057FDAA277C98B8009F145B /* licalLib */;
+			targetProxy = 1057FDC4277CA119009F145B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		1057FD5B277B80BD009F145B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = UL386KE9LP;
+				ENABLE_HARDENED_RUNTIME = YES;
+				FRAMEWORK_SEARCH_PATHS = "";
+				LIBRARY_SEARCH_PATHS = "";
+				MACOSX_DEPLOYMENT_TARGET = 11.6;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1057FD5C277B80BD009F145B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = UL386KE9LP;
+				ENABLE_HARDENED_RUNTIME = YES;
+				FRAMEWORK_SEARCH_PATHS = "";
+				LIBRARY_SEARCH_PATHS = "";
+				MACOSX_DEPLOYMENT_TARGET = 11.6;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		1057FD66277B80DC009F145B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UL386KE9LP;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 11.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = li.jiantang.licalTest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1057FD67277B80DC009F145B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UL386KE9LP;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 11.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = li.jiantang.licalTest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		1057FDB2277C98B8009F145B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = UL386KE9LP;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				EXECUTABLE_PREFIX = lib;
+				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 11.6;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRIP_SWIFT_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1057FDB3277C98B8009F145B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALLOW_TARGET_PLATFORM_SPECIALIZATION = YES;
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = UL386KE9LP;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				EXECUTABLE_PREFIX = lib;
+				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 11.6;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRIP_SWIFT_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 		1087244F26C95139002FDC58 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -402,98 +653,48 @@
 				MACOSX_DEPLOYMENT_TARGET = 11.3;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 			};
 			name = Release;
 		};
-		1087245226C95139002FDC58 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = lical/lical.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = UL386KE9LP;
-				ENABLE_HARDENED_RUNTIME = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		1087245326C95139002FDC58 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = lical/lical.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = UL386KE9LP;
-				ENABLE_HARDENED_RUNTIME = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
-		108D73E22700D9460012AD73 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = UL386KE9LP;
-				INFOPLIST_FILE = LicalTest/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = li.jiantang.LicalTest;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		108D73E32700D9460012AD73 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = UL386KE9LP;
-				INFOPLIST_FILE = LicalTest/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = li.jiantang.LicalTest;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		1057FD5A277B80BD009F145B /* Build configuration list for PBXNativeTarget "lical" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1057FD5B277B80BD009F145B /* Debug */,
+				1057FD5C277B80BD009F145B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1057FD65277B80DC009F145B /* Build configuration list for PBXNativeTarget "licalTest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1057FD66277B80DC009F145B /* Debug */,
+				1057FD67277B80DC009F145B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1057FDB1277C98B8009F145B /* Build configuration list for PBXNativeTarget "licalLib" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1057FDB2277C98B8009F145B /* Debug */,
+				1057FDB3277C98B8009F145B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		1087244526C95138002FDC58 /* Build configuration list for PBXProject "lical" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1087244F26C95139002FDC58 /* Debug */,
 				1087245026C95139002FDC58 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		1087245126C95139002FDC58 /* Build configuration list for PBXNativeTarget "lical" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				1087245226C95139002FDC58 /* Debug */,
-				1087245326C95139002FDC58 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		108D73E42700D9460012AD73 /* Build configuration list for PBXNativeTarget "LicalTest" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				108D73E22700D9460012AD73 /* Debug */,
-				108D73E32700D9460012AD73 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -512,7 +713,7 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		1087245526C951A6002FDC58 /* ArgumentParser */ = {
+		1057FDBF277C9942009F145B /* ArgumentParser */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 1087245426C951A6002FDC58 /* XCRemoteSwiftPackageReference "swift-argument-parser" */;
 			productName = ArgumentParser;

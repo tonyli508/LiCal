@@ -8,7 +8,9 @@
 import Foundation
 
 
-class RestTimeGenerator {
+public class RestTimeGenerator {
+    
+    public init() {}
     
     public func generate(startDate: Date) -> [BookedRestTime] {
         var booked = [BookedRestTime]();
