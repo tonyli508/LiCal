@@ -8,7 +8,7 @@
 import Foundation
 
 
-protocol BookedTime {
+public protocol BookedTime {
     var startTime: Date { get }
     var endTime: Date { get }
 }

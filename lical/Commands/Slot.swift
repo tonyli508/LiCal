@@ -8,6 +8,7 @@
 
 import Foundation
 import ArgumentParser
+import licalLib
 
 struct Slot: ParsableCommand {
     static var configuration = CommandConfiguration(abstract: "Find a time slot to work on something")
