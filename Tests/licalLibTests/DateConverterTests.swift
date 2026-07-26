@@ -16,11 +16,13 @@ class DateConverterTests: XCTestCase {
         XCTAssertEqual(converter.convert("2021-07-12 13:00"), TestUtil.createDate("07-12 13:00"))
     }
 
-    /// DateFormatter is happy to match a prefix and ignore the rest, so a short format will claim a
-    /// full date string. This is why availableDateConverters has to try the longest format first.
-    func testShortFormatAlsoMatchesTheStartOfALongerDate() throws {
+    /// date(from:) only succeeds when the whole string is consumed, so a short format cannot claim a
+    /// longer one by matching its start. That is what makes availableDateConverters safe to try in
+    /// any order: at most one format can accept a given string.
+    func testShortFormatDoesNotMatchALongerDate() throws {
         let converter = DateConverter(dateFormat: "mm", year: .current, month: .current, day: .today, hour: .current)
 
-        XCTAssertNotNil(converter.convert("2021-07-12 13:00"))
+        XCTAssertNotNil(converter.convert("45"), "the converter should still accept its own format")
+        XCTAssertNil(converter.convert("2021-07-12 13:00"))
     }
 }

@@ -15,13 +15,11 @@ public let availableDateConverters: [DateConvertable] = [
     RelativeDateConverter(type: .hour),
     RelativeDateConverter(type: .day),
     RelativeDateConverter(type: .month),
-    // Longest format first, DateFormatter is happy to match a prefix, so "mm" would otherwise
-    // read "2021-07-12 13:00" as 20 minutes past the current hour.
-    DateConverter(dateFormat: "yyyy-MM-dd HH:mm"),
     DateConverter(dateFormat: "MMM dd, HH:mm", year: .current),
     DateConverter(dateFormat: "dd, HH:mm", year: .current, month: .current),
     DateConverter(dateFormat: "HH:mm", year: .current, month: .current, day: .today),
     DateConverter(dateFormat: "mm", year: .current, month: .current, day: .today, hour: .current),
+    DateConverter(dateFormat: "yyyy-MM-dd HH:mm"),
 ]
 
 public func convertDate(text: String) -> Date? {
