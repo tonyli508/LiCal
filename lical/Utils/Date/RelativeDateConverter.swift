@@ -17,7 +17,7 @@ public enum RelativeDateType: String {
 
 open class RelativeDateConverter: DateConvertable {
     
-    let relativeType: RelativeDateType
+    public let relativeType: RelativeDateType
     
     public init(type: RelativeDateType) {
         self.relativeType = type
