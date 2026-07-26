@@ -38,7 +38,9 @@ public func convertDate(text: String) -> Date? {
 }
 
 
-extension Date: ExpressibleByArgument {
+// Foundation could give Date this conformance one day, and then it wins over this one. Accepted,
+// the alternative is a wrapper type in every command's option.
+extension Date: @retroactive ExpressibleByArgument {
     public init?(argument: String) {
         guard let date = convertDate(text: argument) else { return nil }
         self = date

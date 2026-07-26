@@ -9,7 +9,7 @@ class Lical < Formula
   head "https://github.com/tonyli508/LiCal.git", branch: "main"
 
   depends_on :macos
-  depends_on xcode: ["15.0", :build]
+  depends_on xcode: ["15.3", :build]
 
   def install
     system "swift", "build", "--disable-sandbox", "-c", "release"
