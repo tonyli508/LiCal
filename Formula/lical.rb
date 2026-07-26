@@ -1,9 +1,8 @@
 class Lical < Formula
   desc "Calendar assistant that finds a free slot around your meetings and rest time"
   homepage "https://github.com/tonyli508/LiCal"
+  # url and sha256 are rewritten by .github/workflows/release.yml when a tag is published.
   url "https://github.com/tonyli508/LiCal/archive/refs/tags/v1.2.0.tar.gz"
-  # Fill in after tagging:
-  #   curl -sL https://github.com/tonyli508/LiCal/archive/refs/tags/v1.2.0.tar.gz | shasum -a 256
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
   license "Apache-2.0"
   head "https://github.com/tonyli508/LiCal.git", branch: "main"

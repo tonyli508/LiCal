@@ -94,19 +94,27 @@ Xcode opens `Package.swift` directly, there is no separate project file.
 
 ## Releasing
 
-1. Bump `version` in `Sources/lical/main.swift` and tag it, e.g. `v1.2.0`.
-2. Point `url` in `Formula/lical.rb` at the new tag and fill in the checksum:
+1. Bump `version` in `Sources/lical/main.swift` and commit it.
+2. Tag and push:
    ```sh
-   curl -sL https://github.com/tonyli508/LiCal/archive/refs/tags/v1.2.0.tar.gz | shasum -a 256
+   git tag v1.2.0 && git push origin v1.2.0
    ```
-3. Copy `Formula/lical.rb` into the `tonyli508/homebrew-tap` repository, which Homebrew finds
-   as `brew tap tonyli508/tap`.
-4. Check it installs cleanly:
-   ```sh
-   brew install --build-from-source lical
-   brew test lical
-   brew audit --strict --online lical
-   ```
+
+The release workflow does the rest. It refuses a tag that `--version` disagrees with, runs the
+tests and the release build, checksums the source tarball, rewrites `url` and `sha256` in
+`Formula/lical.rb` on main, and cuts the GitHub release with the formula attached.
+
+The formula still has to reach the tap. Set a `HOMEBREW_TAP_TOKEN` secret holding a token with
+write access to `tonyli508/homebrew-tap` and the workflow pushes it there as well, otherwise
+copy `Formula/lical.rb` across by hand.
+
+Then check it installs:
+
+```sh
+brew install --build-from-source lical
+brew test lical
+brew audit --strict --online lical
+```
 
 The formula lets SwiftPM fetch swift-argument-parser while it builds. That is fine for a
 personal tap, but homebrew-core would want the dependency vendored as a `resource` block, on
