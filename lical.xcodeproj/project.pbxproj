@@ -34,6 +34,7 @@
 		10AA0004277C98C9009F145B /* RestPeriod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10AA0003277C98C9009F145B /* RestPeriod.swift */; };
 		10AA0006277C98C9009F145B /* BookedEventTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10AA0005277C98C9009F145B /* BookedEventTime.swift */; };
 		10AA0008277C98C9009F145B /* RestTimeGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10AA0007277C98C9009F145B /* RestTimeGeneratorTests.swift */; };
+		10AA0010277C98C9009F145B /* DateConverterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10AA0009277C98C9009F145B /* DateConverterTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -99,6 +100,7 @@
 		10AA0003277C98C9009F145B /* RestPeriod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestPeriod.swift; sourceTree = "<group>"; };
 		10AA0005277C98C9009F145B /* BookedEventTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookedEventTime.swift; sourceTree = "<group>"; };
 		10AA0007277C98C9009F145B /* RestTimeGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestTimeGeneratorTests.swift; sourceTree = "<group>"; };
+		10AA0009277C98C9009F145B /* DateConverterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateConverterTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -224,6 +226,7 @@
 		108D73DE2700D9460012AD73 /* LicalTest */ = {
 			isa = PBXGroup;
 			children = (
+				10AA0009277C98C9009F145B /* DateConverterTests.swift */,
 				10AA0007277C98C9009F145B /* RestTimeGeneratorTests.swift */,
 				1057FD41277B7190009F145B /* utils */,
 				108D73E12700D9460012AD73 /* Info.plist */,
@@ -403,6 +406,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				10AA0010277C98C9009F145B /* DateConverterTests.swift in Sources */,
 				10AA0008277C98C9009F145B /* RestTimeGeneratorTests.swift in Sources */,
 				1057FD7A277B816D009F145B /* TimeSlotFinderTests.swift in Sources */,
 				1057FD79277B816B009F145B /* TimeUtil.swift in Sources */,
