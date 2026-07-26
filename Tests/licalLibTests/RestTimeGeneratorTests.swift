@@ -1,6 +1,6 @@
 //
 //  RestTimeGeneratorTests.swift
-//  LicalTest
+//  licalLibTests
 //
 //  Created by Li Jiantang on 25/07/2026.
 //

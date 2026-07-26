@@ -23,14 +23,14 @@ struct Create: ParsableCommand {
     func run() throws {
         let timestamp = Int64(startDate.timeIntervalSince1970 * 1000)
         var cardId = ""
-        syncRequest(path: "createcard?name=\(encodeUrlQuery(title))&startDate=\(timestamp)") { data in
+        try syncRequest(path: "createcard?name=\(encodeUrlQuery(title))&startDate=\(timestamp)") { data in
             if let responseString = String(data: data, encoding: .utf8) {
                 print("creatation result: \(responseString)")
                 cardId = responseString
             }
         }
         if (!cardId.isEmpty) {
-            syncRequest(path: "findslot?startDate=\(timestamp)&card=\(cardId)") { data in
+            try syncRequest(path: "findslot?startDate=\(timestamp)&card=\(cardId)") { data in
                 if let responseString = String(data: data, encoding: .utf8) {
                     print("time slot: \(responseString)")
                 }
