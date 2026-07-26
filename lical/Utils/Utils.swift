@@ -41,7 +41,7 @@ extension Date: ExpressibleByArgument {
     }
 }
 
-private let baseUrl = "http://192.168.0.143:8080/"
+private let baseUrl = "http://192.168.1.13:8080/"
 
 func syncRequest(path: String, callback: @escaping (Data) -> Void) {
     guard let url = URL(string: baseUrl + path) else { return }
