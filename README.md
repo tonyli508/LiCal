@@ -13,7 +13,7 @@ brew tap tonyli508/tap
 brew install lical
 ```
 
-Building from the tap needs Xcode 15 or newer. To install straight from this repository
+Building from the tap needs Xcode 15.3 or newer. To install straight from this repository
 without a tap:
 
 ```sh
