@@ -30,6 +30,10 @@
 		1057FDC2277CA119009F145B /* liblicalLib.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1057FDAB277C98B8009F145B /* liblicalLib.dylib */; };
 		1057FDC7277CA550009F145B /* liblicalLib.dylib in Embed Libraries */ = {isa = PBXBuildFile; fileRef = 1057FDAB277C98B8009F145B /* liblicalLib.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		1057FDCB277DED80009F145B /* liblicalLib.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 1057FDAB277C98B8009F145B /* liblicalLib.dylib */; };
+		10AA0002277C98C9009F145B /* EventKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10AA0001277C98C9009F145B /* EventKind.swift */; };
+		10AA0004277C98C9009F145B /* RestPeriod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10AA0003277C98C9009F145B /* RestPeriod.swift */; };
+		10AA0006277C98C9009F145B /* BookedEventTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10AA0005277C98C9009F145B /* BookedEventTime.swift */; };
+		10AA0008277C98C9009F145B /* RestTimeGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10AA0007277C98C9009F145B /* RestTimeGeneratorTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -91,6 +95,10 @@
 		10D1BC0F26D2691A00F42A7D /* DateConvertable.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DateConvertable.swift; sourceTree = "<group>"; };
 		10D1BC1026D2691A00F42A7D /* DateConverter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DateConverter.swift; sourceTree = "<group>"; };
 		10D1BC1126D2691A00F42A7D /* RelativeDateConverter.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RelativeDateConverter.swift; sourceTree = "<group>"; };
+		10AA0001277C98C9009F145B /* EventKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventKind.swift; sourceTree = "<group>"; };
+		10AA0003277C98C9009F145B /* RestPeriod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestPeriod.swift; sourceTree = "<group>"; };
+		10AA0005277C98C9009F145B /* BookedEventTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookedEventTime.swift; sourceTree = "<group>"; };
+		10AA0007277C98C9009F145B /* RestTimeGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestTimeGeneratorTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -124,6 +132,9 @@
 		104AE9A826FE51F000A2E383 /* Time */ = {
 			isa = PBXGroup;
 			children = (
+				10AA0001277C98C9009F145B /* EventKind.swift */,
+				10AA0003277C98C9009F145B /* RestPeriod.swift */,
+				10AA0005277C98C9009F145B /* BookedEventTime.swift */,
 				104AE9A926FE524900A2E383 /* RestTimeGenerator.swift */,
 				104AE9AB26FE529700A2E383 /* BookedTime.swift */,
 				104AE9AD26FE52E800A2E383 /* BookedRestTime.swift */,
@@ -213,6 +224,7 @@
 		108D73DE2700D9460012AD73 /* LicalTest */ = {
 			isa = PBXGroup;
 			children = (
+				10AA0007277C98C9009F145B /* RestTimeGeneratorTests.swift */,
 				1057FD41277B7190009F145B /* utils */,
 				108D73E12700D9460012AD73 /* Info.plist */,
 				1057FD3F277B70EE009F145B /* TimeSlotFinderTests.swift */,
@@ -391,6 +403,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				10AA0008277C98C9009F145B /* RestTimeGeneratorTests.swift in Sources */,
 				1057FD7A277B816D009F145B /* TimeSlotFinderTests.swift in Sources */,
 				1057FD79277B816B009F145B /* TimeUtil.swift in Sources */,
 			);
@@ -400,6 +413,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				10AA0002277C98C9009F145B /* EventKind.swift in Sources */,
+				10AA0004277C98C9009F145B /* RestPeriod.swift in Sources */,
+				10AA0006277C98C9009F145B /* BookedEventTime.swift in Sources */,
 				1057FDB7277C98C9009F145B /* TimeSlotFinder.swift in Sources */,
 				1057FDB5277C98C9009F145B /* BookedTime.swift in Sources */,
 				1057FDB4277C98C9009F145B /* BookedRestTime.swift in Sources */,
