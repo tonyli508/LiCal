@@ -11,12 +11,13 @@ import ArgumentParser
 
 let eventService = EventsService()
 
-eventService.requestCalendarPermission()
+// Permission is asked for by the commands that read the calendar, asking here would put a system
+// prompt in front of --help and --version.
 
 struct LiCal: ParsableCommand {
     static var configuration = CommandConfiguration(
         abstract: "Access Calendar events and adding event",
-        version: "1.2",
+        version: "1.2.0",
         subcommands: [Retrieve.self, Slot.self, Add.self, Create.self],
         defaultSubcommand: Retrieve.self
     )

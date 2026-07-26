@@ -24,6 +24,8 @@ struct Retrieve: ParsableCommand {
     var source: Bool = false
     
     func run() throws {
+        try requireCalendarAccess()
+
         let endDate = days > 0 ? startDate.addingTimeInterval(60 * 60 * 24 * Double(days)) : nil
         let events = eventService.getEvents(from: startDate, to: endDate).filter { $0.isAllDay == false }
         

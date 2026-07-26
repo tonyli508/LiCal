@@ -44,9 +44,11 @@ struct Slot: ParsableCommand {
     func run() throws {
         // Assigning a card is still the findslot service's job, it picks the slot itself.
         if (!card.isEmpty || !search.isEmpty) {
-            findSlotForCard()
+            try findSlotForCard()
             return
         }
+
+        try requireCalendarAccess()
 
         let searchEnd = startDate.addingTimeInterval(60 * 60 * 24 * Double(days))
         let bookedList: [BookedTime] = eventService.getEvents(from: startDate, to: searchEnd)
@@ -69,9 +71,9 @@ struct Slot: ParsableCommand {
         print("slot: \(formatDate(slot.start)) to \(formatDate(slot.end))")
     }
 
-    private func findSlotForCard() {
+    private func findSlotForCard() throws {
         let timestamp = Int64(startDate.timeIntervalSince1970 * 1000)
-        syncRequest(path: "findslot?startDate=\(timestamp)&card=\(card)&search=\(encodeUrlQuery(search))") { data in
+        try syncRequest(path: "findslot?startDate=\(timestamp)&card=\(card)&search=\(encodeUrlQuery(search))") { data in
             if let responseString = String(data: data, encoding: .utf8) {
                 print("time slot: \(responseString)")
             }

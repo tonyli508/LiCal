@@ -38,6 +38,8 @@ struct Add: ParsableCommand {
     }
 
     func run() throws {
+        try requireCalendarAccess()
+
         let clashes = eventService.getEvents(from: startDate, to: endDate)
             .filter { $0.isAllDay == false && $0.endDate > startDate && $0.startDate < endDate }
 

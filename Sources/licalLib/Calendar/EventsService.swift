@@ -6,26 +6,50 @@
 //
 
 import Foundation
-import Foundation
 import EventKit
 
 public class EventsService {
     private let eventStore = EKEventStore()
-    
+
     public init() {
-        
+
     }
-    
-    public func requestCalendarPermission() {
-        if EKEventStore.authorizationStatus(for: .event) == .notDetermined {
-            eventStore.requestAccess(to: .event) { granted, error in
-                if (!granted) {
-                    print("calendar permission encounter error: \(String(describing: error))")
-                }
-            }
+
+    /// Blocks until the user answers the system prompt, otherwise the first run reads an empty
+    /// calendar while the prompt is still on screen. False when access is not granted.
+    public func requestCalendarPermission() -> Bool {
+        let status = EKEventStore.authorizationStatus(for: .event)
+
+        if #available(macOS 14.0, *) {
+            if (status == .fullAccess) { return true }
+        } else {
+            if (status == .authorized) { return true }
         }
+
+        // Anything else settled means denied, restricted, or write only, and only the user can undo that.
+        guard status == .notDetermined else { return false }
+
+        var accessGranted = false
+        let semaphore = DispatchSemaphore(value: 0)
+        let completion: EKEventStoreRequestAccessCompletionHandler = { granted, error in
+            accessGranted = granted
+            if let error = error {
+                print("calendar permission encounter error: \(error.localizedDescription)")
+            }
+            semaphore.signal()
+        }
+
+        if #available(macOS 14.0, *) {
+            eventStore.requestFullAccessToEvents(completion: completion)
+        } else {
+            eventStore.requestAccess(to: .event, completion: completion)
+        }
+
+        _ = semaphore.wait(timeout: .distantFuture)
+
+        return accessGranted
     }
-    
+
     public func requestReminderPermission() {
         eventStore.requestAccess(to: .reminder) { granted, error in
             if (!granted) {

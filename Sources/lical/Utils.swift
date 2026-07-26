@@ -61,10 +61,35 @@ public func formatDate(_ date: Date) -> String {
     return outputDateFormatter.string(from: date)
 }
 
-private let baseUrl = "http://192.168.0.143:8080/"
+/// Calendar access is granted to the app lical runs from, so the terminal is what has to be allowed.
+public func requireCalendarAccess() throws {
+    guard eventService.requestCalendarPermission() else {
+        print("lical cannot read your calendar.")
+        print("Allow it in System Settings > Privacy & Security > Calendars for the terminal app you run lical from.")
+        throw ExitCode.failure
+    }
+}
 
-public func syncRequest(path: String, callback: @escaping (Data) -> Void) {
-    guard let url = URL(string: baseUrl + path) else { return }
+/// The findslot service that owns Trello card assignment. Everyone runs their own, so it has to
+/// come from the environment rather than be baked into the binary.
+private let baseUrl: String? = {
+    guard let configured = ProcessInfo.processInfo.environment["LICAL_SERVICE_URL"], !configured.isEmpty else {
+        return nil
+    }
+
+    return configured.hasSuffix("/") ? configured : configured + "/"
+}()
+
+public func syncRequest(path: String, callback: @escaping (Data) -> Void) throws {
+    guard let baseUrl = baseUrl else {
+        print("assigning a card needs LICAL_SERVICE_URL set to your findslot service, e.g. http://localhost:8080")
+        throw ExitCode.failure
+    }
+
+    guard let url = URL(string: baseUrl + path) else {
+        print("LICAL_SERVICE_URL is not a usable url: \(baseUrl)")
+        throw ExitCode.failure
+    }
     let semaphore = DispatchSemaphore(value: 0)
     var request = URLRequest(url: url)
     request.httpMethod = "POST"
