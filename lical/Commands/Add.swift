@@ -27,13 +27,36 @@ struct Add: ParsableCommand {
     
     @Option(name: .shortAndLong, help: "url link of the event")
     var url: String = ""
-    
+
+    @Flag(name: .shortAndLong, help: "book the event even when it clashes with an existing one")
+    var force: Bool = false
+
+    func validate() throws {
+        guard endDate > startDate else {
+            throw ValidationError("end date has to be after start date, pass --end-date")
+        }
+    }
+
     func run() throws {
+        let clashes = eventService.getEvents(from: startDate, to: endDate)
+            .filter { $0.isAllDay == false && $0.endDate > startDate && $0.startDate < endDate }
+
+        if (!clashes.isEmpty && !force) {
+            print("clashes with:")
+            for event in clashes {
+                let clashTitle: String = event.title
+                print("  \(formatDate(event.startDate)) to \(formatDate(event.endDate)), \(clashTitle)")
+            }
+            print("run slot to find a free time, or pass --force to book anyway")
+            throw ExitCode.failure
+        }
+
         let result = eventService.createEvent(title: title, from: startDate, to: endDate, note: note, url: url)
         if (result) {
             print("created")
         } else {
             print("failed")
+            throw ExitCode.failure
         }
     }
 }

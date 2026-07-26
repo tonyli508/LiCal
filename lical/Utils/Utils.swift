@@ -15,11 +15,13 @@ public let availableDateConverters: [DateConvertable] = [
     RelativeDateConverter(type: .hour),
     RelativeDateConverter(type: .day),
     RelativeDateConverter(type: .month),
+    // Longest format first, DateFormatter is happy to match a prefix, so "mm" would otherwise
+    // read "2021-07-12 13:00" as 20 minutes past the current hour.
+    DateConverter(dateFormat: "yyyy-MM-dd HH:mm"),
     DateConverter(dateFormat: "MMM dd, HH:mm", year: .current),
     DateConverter(dateFormat: "dd, HH:mm", year: .current, month: .current),
     DateConverter(dateFormat: "HH:mm", year: .current, month: .current, day: .today),
     DateConverter(dateFormat: "mm", year: .current, month: .current, day: .today, hour: .current),
-    DateConverter(dateFormat: "yyyy-MM-dd HH:mm"),
 ]
 
 public func convertDate(text: String) -> Date? {
@@ -38,8 +40,25 @@ public func convertDate(text: String) -> Date? {
 
 extension Date: ExpressibleByArgument {
     public init?(argument: String) {
-        self = convertDate(text: argument) ?? Date()
+        guard let date = convertDate(text: argument) else { return nil }
+        self = date
     }
+}
+
+extension EventKind: ExpressibleByArgument {
+    public init?(argument: String) {
+        self.init(rawValue: argument.lowercased())
+    }
+}
+
+private let outputDateFormatter: DateFormatter = {
+    let formatter = DateFormatter()
+    formatter.dateFormat = "yyyy-MM-dd HH:mm"
+    return formatter
+}()
+
+public func formatDate(_ date: Date) -> String {
+    return outputDateFormatter.string(from: date)
 }
 
 private let baseUrl = "http://192.168.0.143:8080/"

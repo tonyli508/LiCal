@@ -9,7 +9,7 @@ import Foundation
 
 
 /// What a new event is for, which decides how much rest time it has to respect.
-public enum EventKind {
+public enum EventKind: String {
     case work
     case meal
 }
