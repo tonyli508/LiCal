@@ -1,0 +1,109 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to publish, e.g. v1.2.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
+          fetch-depth: 0
+
+      - name: Work out the version
+        id: version
+        run: |
+          echo "number=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      # A tag that disagrees with --version ships a binary that lies about itself, and the
+      # formula's test asserts the two match.
+      - name: Check the binary agrees with the tag
+        run: |
+          reported=$(sed -n 's/.*version: "\([^"]*\)".*/\1/p' Sources/lical/main.swift | head -1)
+          echo "tag says ${{ steps.version.outputs.number }}, main.swift says $reported"
+          [ "$reported" = "${{ steps.version.outputs.number }}" ]
+
+      - name: Test
+        run: swift test
+
+      - name: Build the way the formula does
+        run: swift build --disable-sandbox -c release
+
+      - name: Checksum the source tarball
+        id: tarball
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="https://github.com/${{ github.repository }}/archive/refs/tags/$TAG.tar.gz"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "$url" -o source.tar.gz
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(shasum -a 256 source.tar.gz | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+
+      # The formula lives on main, not on the tag, so it can point at a tag that already exists.
+      - name: Point the formula at the tag
+        run: |
+          git fetch origin main:refs/remotes/origin/main
+          git checkout -B main origin/main
+          sed -i '' \
+            -e 's|^  url ".*"|  url "${{ steps.tarball.outputs.url }}"|' \
+            -e 's|^  sha256 ".*"|  sha256 "${{ steps.tarball.outputs.sha256 }}"|' \
+            Formula/lical.rb
+          ruby -c Formula/lical.rb
+          cat Formula/lical.rb
+
+      - name: Commit the formula
+        run: |
+          git config user.name "tonyli508"
+          git config user.email "tonyli508@gmail.com"
+          git add Formula/lical.rb
+          if git diff --cached --quiet; then
+            echo "formula already points at $TAG"
+          else
+            git commit -m "lical ${{ steps.version.outputs.number }}"
+            git push origin main
+          fi
+
+      - name: Copy the formula into the tap
+        if: env.TAP_TOKEN != ''
+        run: |
+          git clone --depth 1 \
+            "https://x-access-token:$TAP_TOKEN@github.com/${{ github.repository_owner }}/homebrew-tap.git" tap
+          mkdir -p tap/Formula
+          cp Formula/lical.rb tap/Formula/lical.rb
+          cd tap
+          git config user.name "tonyli508"
+          git config user.email "tonyli508@gmail.com"
+          git add Formula/lical.rb
+          if git diff --cached --quiet; then
+            echo "tap already up to date"
+          else
+            git commit -m "lical ${{ steps.version.outputs.number }}"
+            git push
+          fi
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" \
+            --title "$TAG" \
+            --generate-notes \
+            Formula/lical.rb
