@@ -8,6 +8,7 @@
 
 import Foundation
 import ArgumentParser
+import licalLib
 
 
 struct Retrieve: ParsableCommand {

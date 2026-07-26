@@ -8,8 +8,9 @@
 
 import Foundation
 import ArgumentParser
+import licalLib
 
-let availableDateConverters: [DateConvertable] = [
+public let availableDateConverters: [DateConvertable] = [
     RelativeDateConverter(type: .min),
     RelativeDateConverter(type: .hour),
     RelativeDateConverter(type: .day),
@@ -21,7 +22,7 @@ let availableDateConverters: [DateConvertable] = [
     DateConverter(dateFormat: "yyyy-MM-dd HH:mm"),
 ]
 
-func convertDate(text: String) -> Date? {
+public func convertDate(text: String) -> Date? {
     var date: Date?
     
     for formatter in availableDateConverters {
@@ -43,7 +44,7 @@ extension Date: ExpressibleByArgument {
 
 private let baseUrl = "http://192.168.1.13:8080/"
 
-func syncRequest(path: String, callback: @escaping (Data) -> Void) {
+public func syncRequest(path: String, callback: @escaping (Data) -> Void) {
     guard let url = URL(string: baseUrl + path) else { return }
     let semaphore = DispatchSemaphore(value: 0)
     var request = URLRequest(url: url)
@@ -67,7 +68,7 @@ func syncRequest(path: String, callback: @escaping (Data) -> Void) {
     _ = semaphore.wait(timeout: .distantFuture)
 }
 
-func encodeUrlQuery(_ param: String) -> String {
+public func encodeUrlQuery(_ param: String) -> String {
     let result = param.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
     return result ?? ""
 }
