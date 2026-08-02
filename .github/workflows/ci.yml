@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: macos-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Swift version
+        run: swift --version
+
+      - name: Test
+        run: swift test
+
+      - name: Build the way the formula does
+        run: swift build --disable-sandbox -c release
+
+      # Starting up must not need calendar access. brew test depends on it, and a runner has
+      # nobody to answer a permission prompt.
+      - name: Run without calendar access
+        run: |
+          .build/release/lical --version
+          .build/release/lical slot --help
