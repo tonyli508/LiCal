@@ -61,13 +61,50 @@ public func formatDate(_ date: Date) -> String {
     return outputDateFormatter.string(from: date)
 }
 
-/// Calendar access is granted to the app lical runs from, so the terminal is what has to be allowed.
-public func requireCalendarAccess() throws {
-    guard eventService.requestCalendarPermission() else {
-        print("lical cannot read your calendar.")
-        print("Allow it in System Settings > Privacy & Security > Calendars for the terminal app you run lical from.")
-        throw ExitCode.failure
+private let calendarSettings = "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars"
+
+/// macOS hands calendar access to the app lical was launched from rather than to lical, so the
+/// terminal is what the user has to allow. TERM_PROGRAM is only a hint at which one that is.
+private func terminalName() -> String {
+    switch ProcessInfo.processInfo.environment["TERM_PROGRAM"] {
+    case "Apple_Terminal":
+        return "Terminal"
+    case "iTerm.app":
+        return "iTerm"
+    case .some(let name) where !name.isEmpty:
+        return name
+    default:
+        return "the terminal app you run lical from"
     }
+}
+
+public func requireCalendarAccess() throws {
+    switch eventService.requestCalendarAccess() {
+    case .granted:
+        return
+
+    case .denied:
+        print("lical cannot read your calendar.")
+        print("macOS gives calendar access to the app lical runs from, so allow \(terminalName()) under")
+        print("Privacy & Security > Calendars:")
+        print("  open \"\(calendarSettings)\"")
+
+    case .writeOnly:
+        print("lical can add events to your calendar but not read it, so it cannot see what clashes.")
+        print("Change \(terminalName()) from write only to full access under Privacy & Security > Calendars:")
+        print("  open \"\(calendarSettings)\"")
+
+    case .restricted:
+        print("Calendar access is blocked on this Mac by a policy such as MDM or Screen Time.")
+        print("lical cannot ask for it, and you may not be able to grant it yourself.")
+
+    case .noAnswer:
+        print("Nothing answered the calendar permission prompt.")
+        print("It cannot be shown over ssh or from a background job, so run lical once in a terminal")
+        print("on the Mac itself to grant access.")
+    }
+
+    throw ExitCode.failure
 }
 
 /// The findslot service that owns Trello card assignment. Everyone runs their own, so it has to

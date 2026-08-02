@@ -16,18 +16,11 @@ public class EventsService {
     }
 
     /// Blocks until the user answers the system prompt, otherwise the first run reads an empty
-    /// calendar while the prompt is still on screen. False when access is not granted.
-    public func requestCalendarPermission() -> Bool {
-        let status = EKEventStore.authorizationStatus(for: .event)
-
-        if #available(macOS 14.0, *) {
-            if (status == .fullAccess) { return true }
-        } else {
-            if (status == .authorized) { return true }
+    /// calendar while the prompt is still on screen.
+    public func requestCalendarAccess(waitingUpTo timeout: TimeInterval = 120) -> CalendarAccess {
+        if let answered = settledAccess() {
+            return answered
         }
-
-        // Anything else settled means denied, restricted, or write only, and only the user can undo that.
-        guard status == .notDetermined else { return false }
 
         var accessGranted = false
         let semaphore = DispatchSemaphore(value: 0)
@@ -45,9 +38,30 @@ public class EventsService {
             eventStore.requestAccess(to: .event, completion: completion)
         }
 
-        _ = semaphore.wait(timeout: .distantFuture)
+        // Over ssh or in a launchd job there is nobody to answer the prompt, do not wait for ever.
+        guard semaphore.wait(timeout: .now() + timeout) == .success else {
+            return .noAnswer
+        }
 
-        return accessGranted
+        return accessGranted ? .granted : .denied
+    }
+
+    /// The answer macOS already holds, nil while the user has never been asked.
+    private func settledAccess() -> CalendarAccess? {
+        // .fullAccess and .writeOnly only exist from macOS 14, and .authorized is the old spelling
+        // of .fullAccess rather than a separate case, so this cannot be one switch.
+        let status = EKEventStore.authorizationStatus(for: .event)
+
+        if (status == .notDetermined) { return nil }
+        if (status == .restricted) { return .restricted }
+        if (status == .denied) { return .denied }
+
+        if #available(macOS 14.0, *) {
+            if (status == .writeOnly) { return .writeOnly }
+            return status == .fullAccess ? .granted : .denied
+        }
+
+        return status == .authorized ? .granted : .denied
     }
 
     public func requestReminderPermission() {
