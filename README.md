@@ -70,6 +70,19 @@ lical retrieve --days 3 --source   # as JSON
 
 Dates accept `2026-07-27 13:00`, `Jul 27, 13:00`, `27, 13:00`, `13:00`, or `in 30 mins`.
 
+### Trello cards
+
+`create`, and `slot --card`, hand the work to a findslot service that assigns a Trello card and
+picks the time itself. It is not part of this repository, and its address is not built into the
+binary, so point `LICAL_SERVICE_URL` at your own:
+
+```sh
+export LICAL_SERVICE_URL="http://192.168.1.20:8080"
+lical slot --search "design review"
+```
+
+Without it those two commands say so and stop. `slot` and `add` never touch it.
+
 ### Rest time
 
 Slot searches keep off sleep, and keep work off meal times:
