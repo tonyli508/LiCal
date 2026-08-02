@@ -1,0 +1,155 @@
+//
+//  Utils.swift
+//  lical
+//
+//  Created by Li Jiantang on 21/07/2021.
+//  Copyright © 2021 Li Jiantang. All rights reserved.
+//
+
+import Foundation
+import ArgumentParser
+import licalLib
+
+public let availableDateConverters: [DateConvertable] = [
+    RelativeDateConverter(type: .min),
+    RelativeDateConverter(type: .hour),
+    RelativeDateConverter(type: .day),
+    RelativeDateConverter(type: .month),
+    DateConverter(dateFormat: "MMM dd, HH:mm", year: .current),
+    DateConverter(dateFormat: "dd, HH:mm", year: .current, month: .current),
+    DateConverter(dateFormat: "HH:mm", year: .current, month: .current, day: .today),
+    DateConverter(dateFormat: "mm", year: .current, month: .current, day: .today, hour: .current),
+    DateConverter(dateFormat: "yyyy-MM-dd HH:mm"),
+]
+
+public func convertDate(text: String) -> Date? {
+    var date: Date?
+    
+    for formatter in availableDateConverters {
+        date = formatter.convert(text)
+        if date != nil {
+            return date
+        }
+    }
+    
+    return date
+}
+
+
+// Foundation could give Date this conformance one day, and then it wins over this one. Accepted,
+// the alternative is a wrapper type in every command's option.
+extension Date: @retroactive ExpressibleByArgument {
+    public init?(argument: String) {
+        guard let date = convertDate(text: argument) else { return nil }
+        self = date
+    }
+}
+
+extension EventKind: ExpressibleByArgument {
+    public init?(argument: String) {
+        self.init(rawValue: argument.lowercased())
+    }
+}
+
+private let outputDateFormatter: DateFormatter = {
+    let formatter = DateFormatter()
+    formatter.dateFormat = "yyyy-MM-dd HH:mm"
+    return formatter
+}()
+
+public func formatDate(_ date: Date) -> String {
+    return outputDateFormatter.string(from: date)
+}
+
+private let calendarSettings = "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars"
+
+/// macOS hands calendar access to the app lical was launched from rather than to lical, so the
+/// terminal is what the user has to allow. TERM_PROGRAM is only a hint at which one that is.
+private func terminalName() -> String {
+    switch ProcessInfo.processInfo.environment["TERM_PROGRAM"] {
+    case "Apple_Terminal":
+        return "Terminal"
+    case "iTerm.app":
+        return "iTerm"
+    case .some(let name) where !name.isEmpty:
+        return name
+    default:
+        return "the terminal app you run lical from"
+    }
+}
+
+public func requireCalendarAccess() throws {
+    switch eventService.requestCalendarAccess() {
+    case .granted:
+        return
+
+    case .denied:
+        print("lical cannot read your calendar.")
+        print("macOS gives calendar access to the app lical runs from, so allow \(terminalName()) under")
+        print("Privacy & Security > Calendars:")
+        print("  open \"\(calendarSettings)\"")
+
+    case .writeOnly:
+        print("lical can add events to your calendar but not read it, so it cannot see what clashes.")
+        print("Change \(terminalName()) from write only to full access under Privacy & Security > Calendars:")
+        print("  open \"\(calendarSettings)\"")
+
+    case .restricted:
+        print("Calendar access is blocked on this Mac by a policy such as MDM or Screen Time.")
+        print("lical cannot ask for it, and you may not be able to grant it yourself.")
+
+    case .noAnswer:
+        print("Nothing answered the calendar permission prompt.")
+        print("It cannot be shown over ssh or from a background job, so run lical once in a terminal")
+        print("on the Mac itself to grant access.")
+    }
+
+    throw ExitCode.failure
+}
+
+/// The findslot service that owns Trello card assignment. Everyone runs their own, so it has to
+/// come from the environment rather than be baked into the binary.
+private let baseUrl: String? = {
+    guard let configured = ProcessInfo.processInfo.environment["LICAL_SERVICE_URL"], !configured.isEmpty else {
+        return nil
+    }
+
+    return configured.hasSuffix("/") ? configured : configured + "/"
+}()
+
+public func syncRequest(path: String, callback: @escaping (Data) -> Void) throws {
+    guard let baseUrl = baseUrl else {
+        print("assigning a card needs LICAL_SERVICE_URL set to your findslot service, e.g. http://localhost:8080")
+        throw ExitCode.failure
+    }
+
+    guard let url = URL(string: baseUrl + path) else {
+        print("LICAL_SERVICE_URL is not a usable url: \(baseUrl)")
+        throw ExitCode.failure
+    }
+    let semaphore = DispatchSemaphore(value: 0)
+    var request = URLRequest(url: url)
+    request.httpMethod = "POST"
+    let session = URLSession.shared
+    session.dataTask(with: request) { data, response, error in
+        
+        guard let data = data,
+              error == nil else {
+            print("error: \(String(describing: error?.localizedDescription ?? ""))")
+            semaphore.signal()
+            return
+        }
+        
+        callback(data)
+        
+        semaphore.signal()
+        
+    }.resume()
+    
+    _ = semaphore.wait(timeout: .distantFuture)
+}
+
+public func encodeUrlQuery(_ param: String) -> String {
+    let result = param.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
+    return result ?? ""
+}
