@@ -12,6 +12,14 @@ class RelativeDateConverterTests: XCTestCase {
 
     let converter = RelativeDateConverter(type: .min)
 
+    func testEveryRelativeUnitParses() throws {
+        XCTAssertNotNil(RelativeDateConverter(type: .min).convert("in 5 mins"))
+        XCTAssertNotNil(RelativeDateConverter(type: .hour).convert("in 2 hours"))
+        XCTAssertNotNil(RelativeDateConverter(type: .day).convert("in 3 days"))
+        XCTAssertNotNil(RelativeDateConverter(type: .week).convert("in 1 week"))
+        XCTAssertNotNil(RelativeDateConverter(type: .month).convert("in 2 months"))
+    }
+
     func testRelativeMinutesParse() throws {
         XCTAssertNotNil(converter.convert("in 5 mins"))
         XCTAssertNotNil(converter.convert("in 1 min"))
