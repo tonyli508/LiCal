@@ -18,6 +18,9 @@ open class DateConverter: DateConvertable {
     
     public init(dateFormat: String, year: DateConverterYear = .none, month: DateConverterMonth = .none, day: DateConverterDay = .none, hour: DateConverterHour = .none) {
         self.dateFormatter = DateFormatter()
+        // A fixed dateFormat still reads month names and numerals through the user's locale, so
+        // "Jul 27, 13:00" would not parse on a Mac set to French. Pin it.
+        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         dateFormatter.dateFormat = dateFormat
         self.year = year
         self.month = month
