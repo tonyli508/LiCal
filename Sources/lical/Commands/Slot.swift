@@ -25,6 +25,9 @@ struct Slot: ParsableCommand {
     @Option(name: .long, help: "how many days ahead to search")
     var days: Int = 7
 
+    @Option(name: .long, help: "round the earliest start up to a multiple of this many minutes")
+    var align: Int = 5
+
     @Option(name: .shortAndLong, help: "Trello card id to assign slot")
     var card: String = ""
 
@@ -39,6 +42,10 @@ struct Slot: ParsableCommand {
         guard days > 0 else {
             throw ValidationError("days has to be more than 0")
         }
+
+        guard align >= 0 else {
+            throw ValidationError("align cannot be negative")
+        }
     }
 
     func run() throws {
@@ -50,15 +57,19 @@ struct Slot: ParsableCommand {
 
         try requireCalendarAccess()
 
-        let searchEnd = startDate.addingTimeInterval(60 * 60 * 24 * Double(days))
-        let bookedList: [BookedTime] = eventService.getEvents(from: startDate, to: searchEnd)
+        // Without this a search from "now" offers 14:23:41, and an event booked from it keeps
+        // the seconds. Only the earliest start is aligned, a slot that lands right after a
+        // meeting still begins when that meeting ends.
+        let searchStart = startDate.alignedUp(toMinutes: align)
+        let searchEnd = searchStart.addingTimeInterval(60 * 60 * 24 * Double(days))
+        let bookedList: [BookedTime] = eventService.getEvents(from: searchStart, to: searchEnd)
             .filter { $0.isAllDay == false }
             .map { BookedEventTime(startTime: $0.startDate, endTime: $0.endDate) }
-        let restTimes = RestTimeGenerator().generate(from: startDate, to: searchEnd)
+        let restTimes = RestTimeGenerator().generate(from: searchStart, to: searchEnd)
 
         let found = TimeSlotFinder().find(bookedList: bookedList,
                                           restTimes: restTimes,
-                                          startDate: startDate,
+                                          startDate: searchStart,
                                           duration: TimeInterval(duration * 60),
                                           kind: kind)
 
