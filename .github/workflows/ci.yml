@@ -1,8 +1,10 @@
 name: CI
 
 on:
+  # Only main on push. Any other branch is covered by its pull request, and listing both here
+  # ran the whole job twice on every PR.
   push:
-    branches: [main, "claude/**"]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
