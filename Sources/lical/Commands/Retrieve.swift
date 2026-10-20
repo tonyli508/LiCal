@@ -23,10 +23,17 @@ struct Retrieve: ParsableCommand {
     @Flag(name: .long, help: "if going to show json source or formated string")
     var source: Bool = false
     
+    func validate() throws {
+        // days <= 0 used to leave endDate nil, which getEvents quietly reads as 30 days.
+        guard days > 0 else {
+            throw ValidationError("days has to be more than 0")
+        }
+    }
+    
     func run() throws {
         try requireCalendarAccess()
 
-        let endDate = days > 0 ? startDate.addingTimeInterval(60 * 60 * 24 * Double(days)) : nil
+        let endDate = startDate.addingTimeInterval(60 * 60 * 24 * Double(days))
         let events = eventService.getEvents(from: startDate, to: endDate).filter { $0.isAllDay == false }
         
         let codableEvents = events.map { event in
@@ -35,7 +42,7 @@ struct Retrieve: ParsableCommand {
         
         if (!source) {
             for event in codableEvents {
-                print("start: \(event.startDate), end: \(event.endDate), title: \(event.title)")
+                print("start: \(formatDate(event.startDate)), end: \(formatDate(event.endDate)), title: \(event.title)")
             }
         } else {
             let encoder = JSONEncoder()
