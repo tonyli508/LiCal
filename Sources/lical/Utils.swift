@@ -14,11 +14,12 @@ public let availableDateConverters: [DateConvertable] = [
     RelativeDateConverter(type: .min),
     RelativeDateConverter(type: .hour),
     RelativeDateConverter(type: .day),
+    RelativeDateConverter(type: .week),
     RelativeDateConverter(type: .month),
     DateConverter(dateFormat: "MMM dd, HH:mm", year: .current),
     DateConverter(dateFormat: "dd, HH:mm", year: .current, month: .current),
     DateConverter(dateFormat: "HH:mm", year: .current, month: .current, day: .today),
-    DateConverter(dateFormat: "mm", year: .current, month: .current, day: .today, hour: .current),
+    DateConverter(dateFormat: "mm", year: .current, month: .current, day: .today, hour: .current, minute: .relative),
     DateConverter(dateFormat: "yyyy-MM-dd HH:mm"),
 ]
 
