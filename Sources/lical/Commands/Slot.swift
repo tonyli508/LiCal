@@ -3,7 +3,6 @@
 //  lical
 //
 //  Created by Li Jiantang on 18/07/2021.
-//  Copyright © 2021 Li Jiantang. All rights reserved.
 //
 
 import Foundation
@@ -28,10 +27,13 @@ struct Slot: ParsableCommand {
     @Option(name: .long, help: "round the earliest start up to a multiple of this many minutes")
     var align: Int = 5
 
-    @Option(name: .shortAndLong, help: "Trello card id to assign slot")
+    // Hidden: these hand the work to a private findslot service (LICAL_SERVICE_URL) that is not part of
+    // this repository.
+    @Option(name: .shortAndLong, help: ArgumentHelp("Trello card id to assign slot", visibility: .hidden))
     var card: String = ""
 
-    @Option(name: .long, help: "search key word for the card, if only one found will assign that card to the slot")
+    @Option(name: .long, help: ArgumentHelp("search key word for the card, if only one found will assign that card to the slot",
+                                            visibility: .hidden))
     var search: String = ""
 
     func validate() throws {

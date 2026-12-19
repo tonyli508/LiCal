@@ -3,7 +3,6 @@
 //  lical
 //
 //  Created by Li Jiantang on 15/08/2021.
-//  Copyright © 2021 Li Jiantang. All rights reserved.
 //
 
 import Foundation
@@ -12,7 +11,9 @@ import licalLib
 
 
 struct Create: ParsableCommand {
-    static var configuration = CommandConfiguration(abstract: "Add new card with due date and cal event")
+    // Hidden: it needs a private findslot service (LICAL_SERVICE_URL) that is not part of this repository.
+    static var configuration = CommandConfiguration(abstract: "Add new card with due date and cal event",
+                                                    shouldDisplay: false)
     
     @Option(name: .shortAndLong, help: "possible start date for the event slot")
     var startDate: Date = Date()
