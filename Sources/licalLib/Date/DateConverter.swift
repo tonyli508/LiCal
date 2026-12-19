@@ -15,14 +15,19 @@ open class DateConverter: DateConvertable {
     let month: DateConverterMonth
     let day: DateConverterDay
     let hour: DateConverterHour
+    let minute: DateConverterMinutes
     
-    public init(dateFormat: String, year: DateConverterYear = .none, month: DateConverterMonth = .none, day: DateConverterDay = .none, hour: DateConverterHour = .none) {
+    public init(dateFormat: String, year: DateConverterYear = .none, month: DateConverterMonth = .none, day: DateConverterDay = .none, hour: DateConverterHour = .none, minute: DateConverterMinutes = .none) {
         self.dateFormatter = DateFormatter()
+        // A fixed dateFormat still reads month names and numerals through the user's locale, so
+        // "Jul 27, 13:00" would not parse on a Mac set to French. Pin it.
+        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
         dateFormatter.dateFormat = dateFormat
         self.year = year
         self.month = month
         self.day = day
         self.hour = hour
+        self.minute = minute
     }
     
     public func convert(_ dateString: String) -> Date? {
@@ -70,6 +75,16 @@ open class DateConverter: DateConvertable {
             components.hour = now.hour
         case .next:
             components.hour = (now.hour ?? 0) + 1
+        case .none:
+            break
+        }
+        
+        switch minute {
+        case .relative:
+            // A bare "30" means half past, and half past this hour may already be behind us.
+            if let candidate = calendar.date(from: components), candidate < Date() {
+                components.hour = (components.hour ?? 0) + 1
+            }
         case .none:
             break
         }

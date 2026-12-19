@@ -65,7 +65,9 @@ public extension String {
     
     func match(pattern: String) -> [String] {
         let regex = try? NSRegularExpression(pattern: pattern, options: NSRegularExpression.Options.caseInsensitive)
-        let range = NSMakeRange(0, self.lengthOfBytes(using: String.Encoding.utf8))
+        // NSRegularExpression counts UTF-16 units. Any non-ASCII character has more UTF-8 bytes
+        // than UTF-16 units, so measuring in bytes ran the range off the end and trapped.
+        let range = NSRange(self.startIndex..., in: self)
         if let matches = regex?.matches(in: self, options: NSRegularExpression.MatchingOptions(), range: range) {
             var groupMatches = [String]()
             for match in matches {
