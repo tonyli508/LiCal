@@ -3,7 +3,6 @@
 //  lical
 //
 //  Created by Li Jiantang on 18/07/2021.
-//  Copyright © 2021 Li Jiantang. All rights reserved.
 //
 
 import Foundation
