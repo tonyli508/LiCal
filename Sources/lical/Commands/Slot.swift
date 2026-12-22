@@ -65,7 +65,7 @@ struct Slot: ParsableCommand {
         let searchStart = startDate.alignedUp(toMinutes: align)
         let searchEnd = searchStart.addingTimeInterval(60 * 60 * 24 * Double(days))
         let bookedList: [BookedTime] = eventService.getEvents(from: searchStart, to: searchEnd)
-            .filter { $0.isAllDay == false }
+            .filter { $0.blocksTime }
             .map { BookedEventTime(startTime: $0.startDate, endTime: $0.endDate) }
         let restTimes = RestTimeGenerator().generate(from: searchStart, to: searchEnd)
 
