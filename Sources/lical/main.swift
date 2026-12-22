@@ -17,8 +17,9 @@ let eventService = EventsService()
 struct LiCal: ParsableCommand {
     static var configuration = CommandConfiguration(
         abstract: "Access Calendar events and adding event",
+        discussion: "Your hours and calendars go in ~/.config/lical/config.json, see the README.",
         version: "1.2.0",
-        subcommands: [Retrieve.self, Slot.self, Add.self, Create.self],
+        subcommands: [Retrieve.self, Slot.self, Add.self, Calendars.self, Create.self],
         defaultSubcommand: Retrieve.self
     )
 }

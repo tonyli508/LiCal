@@ -25,9 +25,26 @@ public class TestUtil {
         return DateInterval(start: createDate(start), end: createDate(end))
     }
 
-    /// The default rest time over a window, as the command layer would generate it.
-    public static func createRestTimes(_ from: String, _ to: String) -> [BookedRestTime] {
-        return RestTimeGenerator().generate(from: createDate(from), to: createDate(to))
+    /// A fixed schedule for tests about how slots are found, so changing the defaults that users
+    /// get does not rewrite them: sleep 23:00-07:00, meals 12:00-13:00 and 18:30-19:30, no work hours.
+    public static let restPeriods: [RestPeriod] = [
+        RestPeriod(kind: .sleep, start: TimeOfDay(23), end: TimeOfDay(7)),
+        RestPeriod(kind: .meal, start: TimeOfDay(12), end: TimeOfDay(13)),
+        RestPeriod(kind: .meal, start: TimeOfDay(18, 30), end: TimeOfDay(19, 30)),
+    ]
+
+    /// The `restPeriods` rest time over a window, as the command layer would generate it.
+    public static func createRestTimes(_ from: String, _ to: String,
+                                       periods: [RestPeriod] = restPeriods) -> [BookedRestTime] {
+        return RestTimeGenerator(periods: periods).generate(from: createDate(from), to: createDate(to))
+    }
+
+    /// The slot the finder picks when nothing is booked, so only rest time from `periods` counts.
+    public static func findSlot(from start: String, minutes: Int, kind: EventKind = .work,
+                                periods: [RestPeriod] = restPeriods) -> DateInterval? {
+        let restTimes = createRestTimes("07-01 00:00", "08-01 00:00", periods: periods)
+        return TimeSlotFinder().find(bookedList: [], restTimes: restTimes, startDate: createDate(start),
+                                     duration: TimeInterval(minutes * 60), kind: kind)
     }
 
     public static func createDate(_ format: String) -> Date {

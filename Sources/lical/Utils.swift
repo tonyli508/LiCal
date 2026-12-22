@@ -7,6 +7,7 @@
 
 import Foundation
 import ArgumentParser
+import EventKit
 import licalLib
 
 public let availableDateConverters: [DateConvertable] = [
@@ -104,6 +105,56 @@ public func requireCalendarAccess() throws {
         print("on the Mac itself to grant access.")
     }
 
+    throw ExitCode.failure
+}
+
+let configPath = "~/.config/lical/config.json"
+private let configURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".config/lical/config.json")
+
+/// The user's hours and calendars, or the defaults when there is no config file. A broken file
+/// stops the command: carrying on with the defaults would book work into hours the user blocked.
+public func loadConfig() throws -> LicalConfig {
+    do {
+        return try LicalConfig.load(from: configURL)
+    } catch let error as ConfigError {
+        print("\(configPath): \(error)")
+    } catch {
+        print("cannot read \(configPath): \(error.localizedDescription)")
+    }
+
+    throw ExitCode.failure
+}
+
+/// The calendars the config file names, nil when it names none. Two accounts can both have a
+/// calendar called "Calendar", so every calendar with a listed title is read.
+public func configuredCalendars(_ config: LicalConfig) throws -> [EKCalendar]? {
+    guard let titles = config.calendars else { return nil }
+
+    let all = eventService.eventCalendars()
+    if let missing = titles.first(where: { title in !all.contains { $0.title == title } }) {
+        print("\(configPath): calendars has \"\(missing)\", but no calendar is called that.")
+        print("Run lical calendars to list the names.")
+        throw ExitCode.failure
+    }
+
+    return all.filter { titles.contains($0.title) }
+}
+
+/// The calendar the config file says new events go to, nil when it says nothing.
+public func configuredNewEventCalendar(_ config: LicalConfig) throws -> EKCalendar? {
+    guard let title = config.newEventCalendar else { return nil }
+
+    let named = eventService.eventCalendars().filter { $0.title == title }
+    if let writable = named.first(where: { $0.allowsContentModifications }) {
+        return writable
+    }
+
+    if (named.isEmpty) {
+        print("\(configPath): newEventCalendar is \"\(title)\", but no calendar is called that.")
+    } else {
+        print("\(configPath): newEventCalendar is \"\(title)\", which is read-only.")
+    }
+    print("Run lical calendars to list the names.")
     throw ExitCode.failure
 }
 

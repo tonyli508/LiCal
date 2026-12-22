@@ -74,7 +74,8 @@ Dates accept `2026-07-27 13:00`, `Jul 27, 13:00`, `27, 13:00`, `13:00`, or `in 3
 
 ### What counts as busy
 
-`slot` keeps off, and `add` reports as a clash, every event in every calendar except:
+`slot` keeps off, and `add` reports as a clash, every event in the calendars it reads (all of
+them, unless the config file lists some) except:
 
 - cancelled events and invitations you declined
 - events marked free ("Show as: Free")
@@ -84,16 +85,39 @@ Tentative events and invitations you have not answered still count as busy.
 
 ### Rest time
 
-Slot searches keep off sleep, and keep work off meal times:
+Slot searches keep off sleep, keep work off meal times, and keep work inside working hours:
 
-| Period | Time | Blocks work | Blocks meals |
+| Period | Default | Blocks work | Blocks meals |
 | --- | --- | --- | --- |
 | Sleep | 23:00 - 07:00 | yes | yes |
 | Lunch | 12:00 - 13:00 | yes | no |
 | Dinner | 18:30 - 19:30 | yes | no |
+| Outside work hours | before 09:00, after 17:00, and all of Saturday and Sunday | yes | no |
 
-These are the defaults in `RestPeriod.defaults`. They are not configurable from the command
-line yet.
+### Config file
+
+Set your own hours and calendars in `~/.config/lical/config.json`. Every setting is optional,
+and one left out keeps its default:
+
+```json
+{
+  "sleep": "23:30-09:00",
+  "meals": ["13:00-14:00", "18:30-19:30"],
+  "workHours": "09:30-17:30",
+  "workDays": ["mon", "tue", "wed", "thu", "fri"],
+  "calendars": ["Work", "Home"],
+  "newEventCalendar": "Work"
+}
+```
+
+- `sleep` may run past midnight, `workHours` may not.
+- `meals` can be an empty list for no meal windows.
+- `calendars` are the ones `slot` and `add` check for clashes. Leave it out to check every
+  calendar. `retrieve` always lists every calendar.
+- `newEventCalendar` is where `add` puts new events, instead of your default calendar.
+
+`lical calendars` lists the names to use. A misspelt setting or calendar name stops the
+command with a message, rather than quietly falling back to the default.
 
 ## Develop
 

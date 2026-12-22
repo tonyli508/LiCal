@@ -76,9 +76,14 @@ public class EventsService {
         return eventStore.event(withIdentifier: eventId)
     }
     
-    public func getEvents(from: Date, to: Date? = nil) -> [EKEvent] {
+    public func eventCalendars() -> [EKCalendar] {
+        return eventStore.calendars(for: .event)
+    }
+
+    /// Events in `calendars`, or in every calendar when nil.
+    public func getEvents(from: Date, to: Date? = nil, calendars: [EKCalendar]? = nil) -> [EKEvent] {
         let toDate = to ?? from.addingTimeInterval(60 * 60 * 24 * 30)
-        let predict = eventStore.predicateForEvents(withStart: from, end: toDate, calendars: nil)
+        let predict = eventStore.predicateForEvents(withStart: from, end: toDate, calendars: calendars)
         let events = eventStore.events(matching: predict)
         return events
     }
@@ -91,7 +96,9 @@ public class EventsService {
         }
     }
     
-    public func createEvent(title: String, from: Date, to: Date, note: String? = nil, url: String? = nil) -> Bool {
+    /// Saves to `calendar`, or to the system's default calendar for new events when nil.
+    public func createEvent(title: String, from: Date, to: Date, note: String? = nil, url: String? = nil,
+                            calendar: EKCalendar? = nil) -> Bool {
         let event = EKEvent(eventStore: eventStore)
         event.startDate = from
         event.endDate = to
@@ -101,7 +108,7 @@ public class EventsService {
             event.url = urlPath
         }
         event.addAlarm(EKAlarm(absoluteDate: from.addingTimeInterval(-10 * 60)))
-        event.calendar = eventStore.defaultCalendarForNewEvents
+        event.calendar = calendar ?? eventStore.defaultCalendarForNewEvents
         
         do {
             try eventStore.save(event, span: EKSpan.thisEvent, commit: true)
