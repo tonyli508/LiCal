@@ -3,7 +3,7 @@ class Lical < Formula
   homepage "https://github.com/tonyli508/LiCal"
   # url and sha256 are rewritten by .github/workflows/release.yml when a tag is published.
   url "https://github.com/tonyli508/LiCal/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "588b8ae4218226a1230c758968ac8d6841d283b337ac0f56e0e54eaf8a9c7d6c"
   license "Apache-2.0"
   head "https://github.com/tonyli508/LiCal.git", branch: "main"
 
