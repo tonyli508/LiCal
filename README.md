@@ -9,15 +9,17 @@ being kept out of it.
 ## Install
 
 ```sh
-brew tap tonyli508/tap
-brew install lical
+brew install tonyli508/tap/lical
 ```
 
-Building from the tap needs Xcode 15.3 or newer. To install straight from this repository
-without a tap:
+The full name matters: Homebrew 6 runs a third-party formula only once you trust it, and
+installing it by full name taps `tonyli508/tap` and trusts just this formula. If you already
+tapped it, run `brew trust --formula tonyli508/tap/lical` before `brew install lical`.
+
+Building needs Xcode 15.3 or newer. To build the latest `main` instead of the release:
 
 ```sh
-brew install --HEAD https://raw.githubusercontent.com/tonyli508/LiCal/main/Formula/lical.rb
+brew install --HEAD tonyli508/tap/lical
 ```
 
 Or build it yourself:
@@ -111,9 +113,9 @@ copy `Formula/lical.rb` across by hand.
 Then check it installs:
 
 ```sh
-brew install --build-from-source lical
-brew test lical
-brew audit --strict --online lical
+brew install --build-from-source tonyli508/tap/lical
+brew test tonyli508/tap/lical
+brew audit --strict --online tonyli508/tap/lical
 ```
 
 The formula lets SwiftPM fetch swift-argument-parser while it builds. That is fine for a
