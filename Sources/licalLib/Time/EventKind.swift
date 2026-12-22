@@ -18,16 +18,19 @@ public enum EventKind: String {
 public enum RestKind {
     case sleep
     case meal
+    /// Outside working hours, including whole days off.
+    case offWork
 }
 
 public extension RestKind {
 
-    /// Sleep is off limits to everything, meal time only keeps work out.
+    /// Sleep is off limits to everything. Meal time and time off work only keep work out, so a
+    /// dinner can still be booked at 18:30 or on a Saturday.
     func blocks(_ eventKind: EventKind) -> Bool {
         switch self {
         case .sleep:
             return true
-        case .meal:
+        case .meal, .offWork:
             return eventKind == .work
         }
     }

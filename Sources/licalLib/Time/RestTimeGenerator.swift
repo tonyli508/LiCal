@@ -29,7 +29,7 @@ public class RestTimeGenerator {
 
         var rests = [BookedRestTime]()
         while day <= lastDay {
-            for period in periods {
+            for period in periods where period.applies(on: day, calendar: calendar) {
                 guard let interval = period.interval(on: day, calendar: calendar),
                       interval.end > from, interval.start < to else {
                     continue

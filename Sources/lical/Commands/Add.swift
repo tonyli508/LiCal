@@ -38,9 +38,12 @@ struct Add: ParsableCommand {
     }
 
     func run() throws {
+        let config = try loadConfig()
         try requireCalendarAccess()
+        let calendars = try configuredCalendars(config)
+        let target = try configuredNewEventCalendar(config)
 
-        let clashes = eventService.getEvents(from: startDate, to: endDate)
+        let clashes = eventService.getEvents(from: startDate, to: endDate, calendars: calendars)
             .filter { $0.blocksTime && $0.endDate > startDate && $0.startDate < endDate }
 
         if (!clashes.isEmpty && !force) {
@@ -53,7 +56,8 @@ struct Add: ParsableCommand {
             throw ExitCode.failure
         }
 
-        let result = eventService.createEvent(title: title, from: startDate, to: endDate, note: note, url: url)
+        let result = eventService.createEvent(title: title, from: startDate, to: endDate, note: note, url: url,
+                                              calendar: target)
         if (result) {
             print("created")
         } else {

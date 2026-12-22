@@ -57,17 +57,19 @@ struct Slot: ParsableCommand {
             return
         }
 
+        let config = try loadConfig()
         try requireCalendarAccess()
+        let calendars = try configuredCalendars(config)
 
         // Without this a search from "now" offers 14:23:41, and an event booked from it keeps
         // the seconds. Only the earliest start is aligned, a slot that lands right after a
         // meeting still begins when that meeting ends.
         let searchStart = startDate.alignedUp(toMinutes: align)
         let searchEnd = searchStart.addingTimeInterval(60 * 60 * 24 * Double(days))
-        let bookedList: [BookedTime] = eventService.getEvents(from: searchStart, to: searchEnd)
+        let bookedList: [BookedTime] = eventService.getEvents(from: searchStart, to: searchEnd, calendars: calendars)
             .filter { $0.blocksTime }
             .map { BookedEventTime(startTime: $0.startDate, endTime: $0.endDate) }
-        let restTimes = RestTimeGenerator().generate(from: searchStart, to: searchEnd)
+        let restTimes = RestTimeGenerator(periods: config.restPeriods).generate(from: searchStart, to: searchEnd)
 
         let found = TimeSlotFinder().find(bookedList: bookedList,
                                           restTimes: restTimes,
