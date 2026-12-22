@@ -41,7 +41,7 @@ struct Add: ParsableCommand {
         try requireCalendarAccess()
 
         let clashes = eventService.getEvents(from: startDate, to: endDate)
-            .filter { $0.isAllDay == false && $0.endDate > startDate && $0.startDate < endDate }
+            .filter { $0.blocksTime && $0.endDate > startDate && $0.startDate < endDate }
 
         if (!clashes.isEmpty && !force) {
             print("clashes with:")

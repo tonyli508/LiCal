@@ -72,6 +72,16 @@ lical retrieve --days 3 --source   # as JSON
 
 Dates accept `2026-07-27 13:00`, `Jul 27, 13:00`, `27, 13:00`, `13:00`, or `in 30 mins`.
 
+### What counts as busy
+
+`slot` keeps off, and `add` reports as a clash, every event in every calendar except:
+
+- cancelled events and invitations you declined
+- events marked free ("Show as: Free")
+- all-day events, unless marked busy, like an out-of-office day
+
+Tentative events and invitations you have not answered still count as busy.
+
 ### Rest time
 
 Slot searches keep off sleep, and keep work off meal times:
