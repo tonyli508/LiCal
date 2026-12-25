@@ -10,22 +10,47 @@ on:
         required: true
 
 permissions:
-  contents: write
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
-  release:
-    name: Publish
-    runs-on: macos-latest
+  test:
+    name: Test the tag
+    # Intel on purpose: GitHub's Apple silicon runners, macos-latest included, are short of
+    # capacity and jobs get cancelled after 15 minutes without starting.
+    runs-on: macos-15-intel
     timeout-minutes: 30
 
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Test
+        run: swift test
+
+      - name: Build the way the formula does
+        run: swift build --disable-sandbox -c release
+
+  # Nothing here needs a Mac, so a failed step can be re-run without waiting for one.
+  publish:
+    name: Publish
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: write
+
     env:
-      TAG: ${{ inputs.tag || github.ref_name }}
       TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
 
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ inputs.tag || github.ref_name }}
+          ref: ${{ env.TAG }}
           fetch-depth: 0
 
       - name: Work out the version
@@ -40,12 +65,6 @@ jobs:
           reported=$(sed -n 's/.*version: "\([^"]*\)".*/\1/p' Sources/lical/main.swift | head -1)
           echo "tag says ${{ steps.version.outputs.number }}, main.swift says $reported"
           [ "$reported" = "${{ steps.version.outputs.number }}" ]
-
-      - name: Test
-        run: swift test
-
-      - name: Build the way the formula does
-        run: swift build --disable-sandbox -c release
 
       - name: Checksum the source tarball
         id: tarball
@@ -62,7 +81,7 @@ jobs:
         run: |
           git fetch origin main:refs/remotes/origin/main
           git checkout -B main origin/main
-          sed -i '' \
+          sed -i \
             -e 's|^  url ".*"|  url "${{ steps.tarball.outputs.url }}"|' \
             -e 's|^  sha256 ".*"|  sha256 "${{ steps.tarball.outputs.sha256 }}"|' \
             Formula/lical.rb

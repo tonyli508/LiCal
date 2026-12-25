@@ -1,17 +1,17 @@
 name: CI
 
 on:
-  # Only main on push. Any other branch is covered by its pull request, and listing both here
-  # ran the whole job twice on every PR.
-  push:
-    branches: [main]
+  # Not on push to main: the pull request already tested the merged result, and the release
+  # workflow tests the tag again. Start it by hand after pushing straight to main.
   pull_request:
   workflow_dispatch:
 
 jobs:
   build:
     name: Build and test
-    runs-on: macos-latest
+    # Intel on purpose: GitHub's Apple silicon runners, macos-latest included, are short of
+    # capacity and jobs get cancelled after 15 minutes without starting.
+    runs-on: macos-15-intel
     timeout-minutes: 20
 
     steps:
