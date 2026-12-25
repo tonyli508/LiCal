@@ -32,3 +32,14 @@ jobs:
         run: |
           .build/release/lical --version
           .build/release/lical slot --help
+          .build/release/lical book --help
+
+      # Bad arguments have to be refused before anything touches the calendar.
+      - name: Refuse bad arguments
+        run: |
+          refused() { code=0; .build/release/lical "$@" || code=$?; [ "$code" = 64 ]; }
+          refused book ""
+          refused book Deep work
+          refused book "Deep work" 0m
+          refused book "Deep work" 90m --days 0
+          refused slot --duration 0

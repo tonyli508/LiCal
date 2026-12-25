@@ -52,6 +52,12 @@ extension EventKind: ExpressibleByArgument {
     }
 }
 
+extension EventDuration: ExpressibleByArgument {
+    public init?(argument: String) {
+        self.init(argument)
+    }
+}
+
 private let outputDateFormatter: DateFormatter = {
     let formatter = DateFormatter()
     formatter.dateFormat = "yyyy-MM-dd HH:mm"
@@ -60,6 +66,17 @@ private let outputDateFormatter: DateFormatter = {
 
 public func formatDate(_ date: Date) -> String {
     return outputDateFormatter.string(from: date)
+}
+
+/// Problems go to stderr, so stdout holds nothing but the result, which --json callers parse.
+public func printError(_ message: String) {
+    FileHandle.standardError.write(Data((message + "\n").utf8))
+}
+
+extension ExitCode {
+    /// No calendar access, a broken config file, or a failed save. ExitCode.failure is kept for a
+    /// normal "no": no free slot, or a clash.
+    static let cannotRun = ExitCode(2)
 }
 
 private let calendarSettings = "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars"
@@ -85,27 +102,27 @@ public func requireCalendarAccess() throws {
         return
 
     case .denied:
-        print("lical cannot read your calendar.")
-        print("macOS gives calendar access to the app lical runs from, so allow \(terminalName()) under")
-        print("Privacy & Security > Calendars:")
-        print("  open \"\(calendarSettings)\"")
+        printError("lical cannot read your calendar.")
+        printError("macOS gives calendar access to the app lical runs from, so allow \(terminalName()) under")
+        printError("Privacy & Security > Calendars:")
+        printError("  open \"\(calendarSettings)\"")
 
     case .writeOnly:
-        print("lical can add events to your calendar but not read it, so it cannot see what clashes.")
-        print("Change \(terminalName()) from write only to full access under Privacy & Security > Calendars:")
-        print("  open \"\(calendarSettings)\"")
+        printError("lical can add events to your calendar but not read it, so it cannot see what clashes.")
+        printError("Change \(terminalName()) from write only to full access under Privacy & Security > Calendars:")
+        printError("  open \"\(calendarSettings)\"")
 
     case .restricted:
-        print("Calendar access is blocked on this Mac by a policy such as MDM or Screen Time.")
-        print("lical cannot ask for it, and you may not be able to grant it yourself.")
+        printError("Calendar access is blocked on this Mac by a policy such as MDM or Screen Time.")
+        printError("lical cannot ask for it, and you may not be able to grant it yourself.")
 
     case .noAnswer:
-        print("Nothing answered the calendar permission prompt.")
-        print("It cannot be shown over ssh or from a background job, so run lical once in a terminal")
-        print("on the Mac itself to grant access.")
+        printError("Nothing answered the calendar permission prompt.")
+        printError("It cannot be shown over ssh or from a background job, so run lical once in a terminal")
+        printError("on the Mac itself to grant access.")
     }
 
-    throw ExitCode.failure
+    throw ExitCode.cannotRun
 }
 
 let configPath = "~/.config/lical/config.json"
@@ -117,12 +134,12 @@ public func loadConfig() throws -> LicalConfig {
     do {
         return try LicalConfig.load(from: configURL)
     } catch let error as ConfigError {
-        print("\(configPath): \(error)")
+        printError("\(configPath): \(error)")
     } catch {
-        print("cannot read \(configPath): \(error.localizedDescription)")
+        printError("cannot read \(configPath): \(error.localizedDescription)")
     }
 
-    throw ExitCode.failure
+    throw ExitCode.cannotRun
 }
 
 /// The calendars the config file names, nil when it names none. Two accounts can both have a
@@ -132,9 +149,9 @@ public func configuredCalendars(_ config: LicalConfig) throws -> [EKCalendar]? {
 
     let all = eventService.eventCalendars()
     if let missing = titles.first(where: { title in !all.contains { $0.title == title } }) {
-        print("\(configPath): calendars has \"\(missing)\", but no calendar is called that.")
-        print("Run lical calendars to list the names.")
-        throw ExitCode.failure
+        printError("\(configPath): calendars has \"\(missing)\", but no calendar is called that.")
+        printError("Run lical calendars to list the names.")
+        throw ExitCode.cannotRun
     }
 
     return all.filter { titles.contains($0.title) }
@@ -150,12 +167,24 @@ public func configuredNewEventCalendar(_ config: LicalConfig) throws -> EKCalend
     }
 
     if (named.isEmpty) {
-        print("\(configPath): newEventCalendar is \"\(title)\", but no calendar is called that.")
+        printError("\(configPath): newEventCalendar is \"\(title)\", but no calendar is called that.")
     } else {
-        print("\(configPath): newEventCalendar is \"\(title)\", which is read-only.")
+        printError("\(configPath): newEventCalendar is \"\(title)\", which is read-only.")
     }
-    print("Run lical calendars to list the names.")
-    throw ExitCode.failure
+    printError("Run lical calendars to list the names.")
+    throw ExitCode.cannotRun
+}
+
+/// Saves the event and hands it back as saved. A failure is reported and exits.
+public func createEvent(title: String, from: Date, to: Date, note: String, url: String,
+                        calendar: EKCalendar?) throws -> CalEvent {
+    do {
+        return CalEvent(try eventService.createEvent(title: title, from: from, to: to, note: note, url: url,
+                                                     calendar: calendar))
+    } catch {
+        printError("could not save the event: \(error.localizedDescription)")
+        throw ExitCode.cannotRun
+    }
 }
 
 /// The findslot service that owns Trello card assignment. Everyone runs their own, so it has to

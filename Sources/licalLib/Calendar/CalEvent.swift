@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import EventKit
 
 public struct CalEvent: Codable {
     public let id: String
@@ -18,5 +19,11 @@ public struct CalEvent: Codable {
         self.title = title
         self.startDate = startDate
         self.endDate = endDate
+    }
+
+    /// EventKit can hand over an event with no title or identifier.
+    public init(_ event: EKEvent) {
+        self.init(id: event.eventIdentifier ?? "", title: event.title ?? "",
+                  startDate: event.startDate, endDate: event.endDate)
     }
 }
