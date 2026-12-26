@@ -44,6 +44,9 @@ extension Date: @retroactive ExpressibleByArgument {
         guard let date = convertDate(text: argument) else { return nil }
         self = date
     }
+
+    /// Every date option defaults to now. --help would print the moment it ran, in UTC.
+    public var defaultValueDescription: String { return "now" }
 }
 
 extension EventKind: ExpressibleByArgument {
