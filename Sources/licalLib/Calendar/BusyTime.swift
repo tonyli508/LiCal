@@ -26,7 +26,7 @@ extension EKEvent: BusyCheckable {
 
 public extension BusyCheckable {
 
-    /// Whether `slot` should keep off this event, and `add` should call it a clash.
+    /// Whether `slot` and `book` should keep off this event, and `add` should call it a clash.
     var blocksTime: Bool {
         if (status == .canceled || declinedByUser) { return false }
 

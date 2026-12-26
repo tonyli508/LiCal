@@ -27,7 +27,8 @@ public class EventsService {
         let completion: EKEventStoreRequestAccessCompletionHandler = { granted, error in
             accessGranted = granted
             if let error = error {
-                print("calendar permission encounter error: \(error.localizedDescription)")
+                // Not print: stdout belongs to the command's result.
+                FileHandle.standardError.write(Data("calendar permission encounter error: \(error.localizedDescription)\n".utf8))
             }
             semaphore.signal()
         }
@@ -98,7 +99,7 @@ public class EventsService {
     
     /// Saves to `calendar`, or to the system's default calendar for new events when nil.
     public func createEvent(title: String, from: Date, to: Date, note: String? = nil, url: String? = nil,
-                            calendar: EKCalendar? = nil) -> Bool {
+                            calendar: EKCalendar? = nil) throws -> EKEvent {
         let event = EKEvent(eventStore: eventStore)
         event.startDate = from
         event.endDate = to
@@ -110,13 +111,7 @@ public class EventsService {
         event.addAlarm(EKAlarm(absoluteDate: from.addingTimeInterval(-10 * 60)))
         event.calendar = calendar ?? eventStore.defaultCalendarForNewEvents
         
-        do {
-            try eventStore.save(event, span: EKSpan.thisEvent, commit: true)
-        } catch let error {
-            print(error.localizedDescription)
-            return false
-        }
-        
-        return true
+        try eventStore.save(event, span: EKSpan.thisEvent, commit: true)
+        return event
     }
 }

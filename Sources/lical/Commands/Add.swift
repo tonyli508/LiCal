@@ -31,6 +31,9 @@ struct Add: ParsableCommand {
     @Flag(name: .shortAndLong, help: "book the event even when it clashes with an existing one")
     var force: Bool = false
 
+    @Flag(name: .long, help: "print the result as JSON")
+    var json: Bool = false
+
     func validate() throws {
         guard endDate > startDate else {
             throw ValidationError("end date has to be after start date, pass --end-date")
@@ -45,24 +48,26 @@ struct Add: ParsableCommand {
 
         let clashes = eventService.getEvents(from: startDate, to: endDate, calendars: calendars)
             .filter { $0.blocksTime && $0.endDate > startDate && $0.startDate < endDate }
+            .map { CalEvent($0) }
 
         if (!clashes.isEmpty && !force) {
-            print("clashes with:")
-            for event in clashes {
-                let clashTitle: String = event.title
-                print("  \(formatDate(event.startDate)) to \(formatDate(event.endDate)), \(clashTitle)")
+            if (json) {
+                print(try jsonLine(BookingResult(event: nil, clashes: clashes)))
+            } else {
+                print("clashes with:")
+                for event in clashes {
+                    print("  \(formatDate(event.startDate)) to \(formatDate(event.endDate)), \(event.title)")
+                }
+                print("run slot to find a free time, or pass --force to book anyway")
             }
-            print("run slot to find a free time, or pass --force to book anyway")
             throw ExitCode.failure
         }
 
-        let result = eventService.createEvent(title: title, from: startDate, to: endDate, note: note, url: url,
-                                              calendar: target)
-        if (result) {
-            print("created")
+        let event = try createEvent(title: title, from: startDate, to: endDate, note: note, url: url, calendar: target)
+        if (json) {
+            print(try jsonLine(BookingResult(event: event, clashes: clashes)))
         } else {
-            print("failed")
-            throw ExitCode.failure
+            print("created")
         }
     }
 }

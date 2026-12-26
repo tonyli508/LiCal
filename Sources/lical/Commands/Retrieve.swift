@@ -19,7 +19,11 @@ struct Retrieve: ParsableCommand {
     @Option(name: .shortAndLong, help: "how many days of events from start date")
     var days: Int = 1
     
-    @Flag(name: .long, help: "if going to show json source or formated string")
+    @Flag(name: .long, help: "print the events as JSON")
+    var json: Bool = false
+
+    // The old name of --json, kept working for scripts that use it.
+    @Flag(name: .long, help: ArgumentHelp("same as --json", visibility: .hidden))
     var source: Bool = false
     
     func validate() throws {
@@ -33,22 +37,15 @@ struct Retrieve: ParsableCommand {
         try requireCalendarAccess()
 
         let endDate = startDate.addingTimeInterval(60 * 60 * 24 * Double(days))
-        let events = eventService.getEvents(from: startDate, to: endDate).filter { $0.isAllDay == false }
-        
-        let codableEvents = events.map { event in
-            return CalEvent(id: event.eventIdentifier, title: event.title, startDate: event.startDate, endDate: event.endDate)
-        }
-        
-        if (!source) {
-            for event in codableEvents {
-                print("start: \(formatDate(event.startDate)), end: \(formatDate(event.endDate)), title: \(event.title)")
-            }
+        let events = eventService.getEvents(from: startDate, to: endDate)
+            .filter { $0.isAllDay == false }
+            .map { CalEvent($0) }
+
+        if (json || source) {
+            print(try jsonLine(events))
         } else {
-            let encoder = JSONEncoder()
-            encoder.dateEncodingStrategy = .millisecondsSince1970
-            if let data = try? encoder.encode(codableEvents),
-               let output = String(data: data, encoding: String.Encoding.utf8) {
-               print(output)
+            for event in events {
+                print("start: \(formatDate(event.startDate)), end: \(formatDate(event.endDate)), title: \(event.title)")
             }
         }
     }
