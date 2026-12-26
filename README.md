@@ -1,10 +1,22 @@
 # LiCal
 
-LiCal is a calendar command line tool for Mac, mainly to find a slot for a new event.
+**Book time on your Mac's calendar from the terminal, without landing on a meeting, your lunch, or
+your evening.**
 
-It reads the events already on your calendar, keeps off your rest time, and tells you the
-first gap a new event actually fits in. A meal event is put inside a meal window instead of
-being kept out of it.
+![lical booking deep work and a lunch around existing meetings](demo/demo.gif)
+
+```sh
+lical book "Deep work" 90m                    # next free 90 minutes in your working hours
+lical book "Lunch with Sam" 1h --kind meal    # goes in the lunch window, work never does
+lical slot --duration 45m --json              # only look, for scripts and AI agents
+```
+
+- **Knows when you rest.** Work stays inside working hours and off meals, meals go in meal
+  windows, and nothing lands on sleep. [Set your own hours](#config-file).
+- **Knows what is really busy.** Declined invitations and events marked free do not block a slot,
+  an out-of-office day does. [The full rule](#what-counts-as-busy).
+- **Works with the calendars you have.** It reads whatever the Calendar app shows, such as iCloud,
+  Google or Exchange, and needs no account or API key of its own.
 
 ## Install
 
@@ -12,9 +24,9 @@ being kept out of it.
 brew install tonyli508/tap/lical
 ```
 
-The full name matters: Homebrew 6 runs a third-party formula only once you trust it, and
-installing it by full name taps `tonyli508/tap` and trusts just this formula. If you already
-tapped it, run `brew trust --formula tonyli508/tap/lical` before `brew install lical`.
+Use the full name. Homebrew 6 runs a third-party formula only once you trust it, and installing by
+full name trusts just this one. If you already tapped `tonyli508/tap`, run
+`brew trust --formula tonyli508/tap/lical` first.
 
 Building needs Xcode 15.3 or newer. To build the latest `main` instead of the release:
 
@@ -38,15 +50,8 @@ run lical from. `--help` and `--version` never ask.
 
 ## Use
 
-Find the next free 90 minutes and book it:
-
-```sh
-lical book "Deep work" 90m
-booked: 2026-07-27 13:00 to 2026-07-27 14:30, Deep work
-```
-
-It takes the slot `lical slot` would offer, and the same options. To only look, find the next
-free half hour:
+`book` takes the slot `slot` would offer, and the same options. To only look, find the next free
+half hour:
 
 ```sh
 lical slot
@@ -57,12 +62,6 @@ Find 45 minutes for a meeting, searching two weeks ahead:
 
 ```sh
 lical slot --duration 45m --days 14
-```
-
-Find a lunch meeting, which is allowed to take the lunch window:
-
-```sh
-lical book "Lunch with Sam" 1h --kind meal
 ```
 
 Book a time you already picked, which is refused if it clashes:
@@ -148,39 +147,6 @@ and one left out keeps its default:
 `lical calendars` lists the names to use. A misspelt setting or calendar name stops the
 command with a message, rather than quietly falling back to the default.
 
-## Develop
+## Contributing
 
-```sh
-swift build
-swift test
-```
-
-Xcode opens `Package.swift` directly, there is no separate project file.
-
-## Releasing
-
-1. Bump `version` in `Sources/lical/main.swift` and commit it.
-2. Tag and push:
-   ```sh
-   git tag v1.2.0 && git push origin v1.2.0
-   ```
-
-The release workflow does the rest. It refuses a tag that `--version` disagrees with, runs the
-tests and the release build, checksums the source tarball, rewrites `url` and `sha256` in
-`Formula/lical.rb` on main, and cuts the GitHub release with the formula attached.
-
-The formula still has to reach the tap. Set a `HOMEBREW_TAP_TOKEN` secret holding a token with
-write access to `tonyli508/homebrew-tap` and the workflow pushes it there as well, otherwise
-copy `Formula/lical.rb` across by hand.
-
-Then check it installs:
-
-```sh
-brew install --build-from-source tonyli508/tap/lical
-brew test tonyli508/tap/lical
-brew audit --strict --online tonyli508/tap/lical
-```
-
-The formula lets SwiftPM fetch swift-argument-parser while it builds. That is fine for a
-personal tap, but homebrew-core would want the dependency vendored as a `resource` block, on
-top of its notability rules.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for building, testing and releasing.
