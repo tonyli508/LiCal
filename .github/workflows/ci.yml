@@ -31,6 +31,7 @@ jobs:
       - name: Run without calendar access
         run: |
           .build/release/lical --version
+          .build/release/lical --help
           .build/release/lical slot --help
           .build/release/lical book --help
 
